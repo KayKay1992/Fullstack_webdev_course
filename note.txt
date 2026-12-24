@@ -1,0 +1,20 @@
+Imagine a webpage is a person! That makes this code super easy to understand. Let's look at it line by line:
+
+<!DOCTYPE html>
+The Rulebook: This tells the computer, "Hey! Read this page using the newest, coolest HTML rules! we currently use HTML5"
+
+<html lang="en"> ... </html>
+The Whole Body: Everything between these two tags is the whole webpage. lang="en" just says, "This webpage speaks English!"
+
+<head> ... </head>
+The Brain (Secret Stuff): Just like your brain is inside your skull where people can't see it, the <head> holds secret instructions for the computer. Visitors don't see this part on the page!
+<meta charset="UTF-8">
+The ABCs Dictionary: This teaches the computer how to read every letter, number, symbol, and emoji (like 😊 or ₦) without messing them up.
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+The Magic Glasses: This helps the page shrink or stretch nicely so it looks just as good on a tiny phone screen as it does on a big computer screen!
+
+<title>Document</title>
+The Nametag: This is the little name you see at the very top of your browser tab. If you change Document to My Cool Page, that's what the tab will say GO TO BROWSER HOVER AT THE BROWSER ICON!
+
+<body> ... </body>
+The Belly (What Everyone Sees!): Everything you put inside the <body>—words, pictures, buttons, videos—shows up right on the screen for everyone to see and play with! Right now it's empty, so the page is just a blank white screen waiting for your awesome stuff.
