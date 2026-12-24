@@ -1,20 +1,77 @@
-Imagine a webpage is a person! That makes this code super easy to understand. Let's look at it line by line:
+HTML Text Formatting & Lists (Lesson Note)
 
-<!DOCTYPE html>
-The Rulebook: This tells the computer, "Hey! Read this page using the newest, coolest HTML rules! we currently use HTML5"
+A. Text Formatting Tags
 
-<html lang="en"> ... </html>
-The Whole Body: Everything between these two tags is the whole webpage. lang="en" just says, "This webpage speaks English!"
+These tags change how words look or mean inside a paragraph.
 
-<head> ... </head>
-The Brain (Secret Stuff): Just like your brain is inside your skull where people can't see it, the <head> holds secret instructions for the computer. Visitors don't see this part on the page!
-<meta charset="UTF-8">
-The ABCs Dictionary: This teaches the computer how to read every letter, number, symbol, and emoji (like 😊 or ₦) without messing them up.
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-The Magic Glasses: This helps the page shrink or stretch nicely so it looks just as good on a tiny phone screen as it does on a big computer screen!
+1. <h1> to <h6> — Headings. <h1> is the biggest title; <h6> is the smallest.
+   <h1>My Game Blog</h1>
+   <h3>Top 3 Levels</h3>
 
-<title>Document</title>
-The Nametag: This is the little name you see at the very top of your browser tab. If you change Document to My Cool Page, that's what the tab will say GO TO BROWSER HOVER AT THE BROWSER ICON!
+2. <p> — A normal paragraph.
+   <p>This level is super fun.</p>
 
-<body> ... </body>
-The Belly (What Everyone Sees!): Everything you put inside the <body>—words, pictures, buttons, videos—shows up right on the screen for everyone to see and play with! Right now it's empty, so the page is just a blank white screen waiting for your awesome stuff.
+3. <strong> — Bold AND important (use this most of the time for bold).
+   <p><strong>Warning:</strong> Do not touch the lava!</p>
+
+4. <b> — Bold for looks only (no extra importance).
+   <p>The hero is named <b>Nova</b>.</p>
+
+5. <em> — Italic AND stressed (like saying a word louder).
+   <p>I <em>really</em> need more coins.</p>
+
+6. <i> — Italic for looks, names, or foreign words.
+    <p>My favorite spell is <i>lumos</i>.</p>
+
+7. <mark> — Highlighted text, like a yellow marker.
+   <p>Remember the secret code: <mark>404</mark>.</p>
+
+8. <br> — Line break (jumps to the next line inside a paragraph).
+    <p>Line 1<br>Line 2</p>
+
+
+                B. List Tags
+        Use lists to group items cleanly.
+  
+1. Unordered List (<ul>) — Bullet points (order doesn't matter)
+    <ul>
+      <li>Apples</li>
+      <li>Bananas</li>
+      <li>Mangoes</li>
+    </ul>
+
+2. Ordered List (<ol>) — Numbered list (order matters, like steps or rankings)
+ <ol>
+  <li>Open VS Code</li>
+  <li>Write HTML</li>
+  <li>Click Go Live</li>
+ </ol>
+
+3. Nested List — A list inside another list
+ <ul>
+  <li>Snacks
+    <ol>
+      <li>Chips</li>
+      <li>Cookies</li>
+    </ol>
+  </li>
+  <li>Drinks</li>
+ </ul>
+
+              
+              
+               Mini Practice Block
+
+<h2>My Saturday Plan</h2>
+ <p>Here is my <strong>strict</strong> plan for today. Do <mark>not</mark> forget step 2!</p>
+ <ol>
+  <li>Eat breakfast</li>
+  <li>Practice coding
+    <ul>
+      <li>Headings</li>
+      <li>Lists</li>
+    </ul>
+  </li>
+</ol>
+           
+
