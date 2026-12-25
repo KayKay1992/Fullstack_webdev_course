@@ -1,80 +1,123 @@
-Semantic HTML Elements & Benefits (Lesson Note)
+HTML Tables (Lesson Note)
 
-How to Explain Semantic HTML to Students (The Analogy)
+How to Explain Tables to Students (The Analogy)
 
-Tell your students: Compare two moving boxes.
+Tell your students: An HTML table is a spreadsheet or class timetable built row by row—not column by column.
 
-Non-semantic HTML (<div> and <span>) is like writing "Stuff" on every cardboard box. You can still pack everything inside, and it still fits in the truck, but nobody knows what's in there until they rip it open.
+<table> is the entire spreadsheet sheet.
+<thead> is the top header bar (like column titles).
+<tbody> is the body where the actual rows of data live.
+<tr> (table row) is one horizontal line across the sheet.
+<th> (table header) is a bold, labeled header cell (column or row title).
+<td> (table data) is a regular data cell inside a row.
+scope tells screen readers whether a <th> labels a column (col) or a row (row).
 
-Semantic HTML is like labeling the boxes Fragile Glass, Kitchen Plates, and Winter Coats. Both the browser, screen readers, search engines, and teammates immediately understand the meaning and role of the content—not just how it looks.
+1. Basic Table Example (<thead>, <tbody>, <tr>, <th>, <td>, scope)
 
-1. Core Semantic Elements & Examples
+<table>
+  <caption>KayTech Academy — Weekly Class Schedule</caption>
+  <thead>
+    <tr>
+      <th scope="col">Day</th>
+      <th scope="col">Topic</th>
+      <th scope="col">Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Monday</th>
+      <td>HTML Forms &amp; Validation</td>
+      <td>10:00 AM</td>
+    </tr>
+    <tr>
+      <th scope="row">Wednesday</th>
+      <td>Semantic HTML &amp; Tables</td>
+      <td>10:00 AM</td>
+    </tr>
+    <tr>
+      <th scope="row">Friday</th>
+      <td>Git &amp; GitHub Review</td>
+      <td>2:00 PM</td>
+    </tr>
+  </tbody>
+</table>
 
-Tag	         Role on the Page	             Good Use Case
+2. Why scope Matters
 
-<header>	Top intro bar or banner	        Logo, site title, top tagline
-<nav>   	Primary navigation links	    Main menu, breadcrumbs, pagination
-<main>	  Dominant, unique page content 	Core articles, dashboard, product grid (one per page)
-<section> Thematic grouping with a heading	Chapters, feature blocks, FAQ groups
-<article> Self-contained, reusable content	Blog post, news story, forum reply, product card
-<aside>	  Tangential or supporting info	    Sidebar, related posts, pull quotes, ad slot
-<footer>  Closing bar for page or section	Copyright, legal links, contact info, author bio
-<time>	  Machine-readable date/time	    Publish dates, event schedules (datetime="...")
+Without scope, a screen reader can guess wrong when a table has both column headers and row headers.
 
-Non-Semantic vs. Semantic Code Example
+scope="col": This header describes everything below it in that column.
+scope="row": This header describes everything beside it across that row (great for student names, days of the week, or plan tiers).
 
-<!-- Hard to scan: everything is a generic box -->
-<div class="top">
-  <div class="brand">KayTech Academy</div>
-  <div class="menu">
-    <a href="/courses">Courses</a>
-  </div>
-</div>
-<div class="content">
-  <div class="post">
-    <div class="post-title">Why Learn Node.js?</div>
-    <div class="date">Dec 25, 2026</div>
-  </div>
-</div>
+3. Merging Cells (colspan & rowspan) — Quick Bonus
 
+Sometimes one cell needs to stretch across columns or down rows (like a lunch break or merged grade cell):
 
-Semantic
-<!-- Semantic: structure and meaning are obvious -->
-<header>
-  <p>KayTech Academy</p>
-  <nav aria-label="Primary">
-    <a href="/courses">Courses</a>
-  </nav>
-</header>
-
-<main>
-  <article>
-    <header>
-      <h1>Why Learn Node.js?</h1>
-      <time datetime="2026-12-25">December 25, 2026</time>
-    </header>
-    <p>Server-side JavaScript lets you share mental models across frontend and backend.</p>
-  </article>
-
-  <aside aria-label="Related Reading">
-    <h2>Next Lesson</h2>
-    <p>HTML Forms &amp; Validation</p>
-  </aside>
-</main>
-
-<footer>
-  <p>&copy; 2026 KayTech Academy</p>
-</footer>
+<table border="1">
+  <thead>
+    <tr>
+      <th scope="col">Time</th>
+      <th scope="col">Track A</th>
+      <th scope="col">Track B</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">9:00 AM</th>
+      <td>HTML</td>
+      <td>UI/UX</td>
+    </tr>
+    <tr>
+      <th scope="row">11:00 AM</th>
+      <td colspan="2">Shared Lab &amp; Q&amp;A</td>
+    </tr>
+  </tbody>
+</table>
 
 
-2. Why Semantic HTML Matters (Benefits)
 
- 1. Accessibility (A11y): Screen readers build a landmark map from <header>, <nav>, <main>, and <footer>, letting keyboard and assistive-tech users jump straight to the content instead of tabbing through dozens of <div> wrappers.
+for lines and borders to show i added styles CSS
 
- 2. SEO & Indexing: Search crawlers weight headings inside <main> and <article> differently than boilerplate navigation or footers.
+<style>
+  .schedule-table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  .schedule-table th,
+  .schedule-table td {
+    border: 1px solid #333;
+    padding: 8px 12px;
+    text-align: left;
+  }
+  .schedule-table thead {
+    background-color: #f2f2f2;
+  }
+</style>
 
- 3. Maintainability & Team Readability: When students revisit a project months later—or hand code off in a full-stack team—landmarks explain intent without guesswork.
-
- 4. Cleaner CSS & JS Targeting: Styling main > article or querying document.querySelector('main') stays clearer than chaining nested utility <div> classes.
-
- 5. Syndication & Reader Modes: Browser reader views and RSS/content parsers rely on <article> and <time> to extract clean reading layouts.
+<table class="schedule-table">
+  <caption>KayTech Academy — Weekly Class Schedule</caption>
+  <thead>
+    <tr>
+      <th scope="col">Day</th>
+      <th scope="col">Topic</th>
+      <th scope="col">Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Monday</th>
+      <td>HTML Forms &amp; Validation</td>
+      <td>10:00 AM</td>
+    </tr>
+    <tr>
+      <th scope="row">Wednesday</th>
+      <td>Semantic HTML &amp; Tables</td>
+      <td>10:00 AM</td>
+    </tr>
+    <tr>
+      <th scope="row">Friday</th>
+      <td>Git &amp; GitHub Review</td>
+      <td>2:00 PM</td>
+    </tr>
+  </tbody>
+</table>
