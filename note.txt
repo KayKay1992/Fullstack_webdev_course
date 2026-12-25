@@ -1,123 +1,124 @@
-HTML Tables (Lesson Note)
+Images, Audio, Video & Media (Lesson Note)
 
-How to Explain Tables to Students (The Analogy)
+How to Explain Media Tags to Students (The Analogy)
 
-Tell your students: An HTML table is a spreadsheet or class timetable built row by row—not column by column.
+Tell your students: HTML doesn't store photos, songs, or movies inside the .html file—it points to them and tells the browser how to play them safely.
 
-<table> is the entire spreadsheet sheet.
-<thead> is the top header bar (like column titles).
-<tbody> is the body where the actual rows of data live.
-<tr> (table row) is one horizontal line across the sheet.
-<th> (table header) is a bold, labeled header cell (column or row title).
-<td> (table data) is a regular data cell inside a row.
-scope tells screen readers whether a <th> labels a column (col) or a row (row).
+<img> is a framed photo on the wall (needs a source path and an alt description).
+<picture> is a smart frame that swaps in a different photo depending on screen size or file format.
+<figure> + <figcaption> is a photo (or diagram) with its official museum placard underneath.
+<audio> is a built-in MP3 player bar.
+<video> is a built-in movie screen.
 
-1. Basic Table Example (<thead>, <tbody>, <tr>, <th>, <td>, scope)
+1. Images (<img>)
+<img> is a void (self-closing) element—it has no closing tag.
+src: Relative path (or URL) to the image file.
+alt: Alternative text for screen readers, slow connections, or broken links. Leave alt="" only for purely decorative dividers.
+width & height: Reserves layout space so the page doesn't jump around as images load.
+loading="lazy": Delays loading off-screen images until the user scrolls near them.
 
-<table>
-  <caption>KayTech Academy — Weekly Class Schedule</caption>
-  <thead>
-    <tr>
-      <th scope="col">Day</th>
-      <th scope="col">Topic</th>
-      <th scope="col">Time</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">Monday</th>
-      <td>HTML Forms &amp; Validation</td>
-      <td>10:00 AM</td>
-    </tr>
-    <tr>
-      <th scope="row">Wednesday</th>
-      <td>Semantic HTML &amp; Tables</td>
-      <td>10:00 AM</td>
-    </tr>
-    <tr>
-      <th scope="row">Friday</th>
-      <td>Git &amp; GitHub Review</td>
-      <td>2:00 PM</td>
-    </tr>
-  </tbody>
-</table>
+Example
+<img
+  src="images/campus-lab.jpg"
+  alt="Students collaborating on laptops inside KayTech Academy"
+  width="600"
+  height="400"
+  loading="lazy"
+/>
 
-2. Why scope Matters
+2. Responsive Art Direction (<picture>)
+Use <picture> when you want different crops/sizes for mobile vs. desktop, or modern formats (AVIF/WebP) with a fallback <img>.
+The browser picks the first matching <source> and always falls back to the <img> inside.
 
-Without scope, a screen reader can guess wrong when a table has both column headers and row headers.
+Example<picture>
+  <source srcset="images/banner-wide.avif" type="image/avif" media="(min-width: 768px)" />
+  <source srcset="images/banner-wide.webp" type="image/webp" media="(min-width: 768px)" />
+  <img src="images/banner-mobile.jpg" alt="KayTech Academy coding bootcamp banner" />
+</picture>
 
-scope="col": This header describes everything below it in that column.
-scope="row": This header describes everything beside it across that row (great for student names, days of the week, or plan tiers).
+3. Captioned Media (<figure> & <figcaption>)
+Groups a visual (or code snippet/chart) with a caption that belongs to it.
 
-3. Merging Cells (colspan & rowspan) — Quick Bonus
+Example
+<figure>
+  <img src="images/network-diagram.png" alt="Client-server request and response diagram" />
+  <figcaption>Figure 1: How a browser requests HTML from a server.</figcaption>
+</figure>
 
-Sometimes one cell needs to stretch across columns or down rows (like a lunch break or merged grade cell):
+4. Audio (<audio>)
+Embeds sound files with native browser controls.
+controls: Shows play/pause, scrubber, and volume UI.
+preload="metadata": Loads duration/basic info without downloading the whole file upfront.
 
-<table border="1">
-  <thead>
-    <tr>
-      <th scope="col">Time</th>
-      <th scope="col">Track A</th>
-      <th scope="col">Track B</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">9:00 AM</th>
-      <td>HTML</td>
-      <td>UI/UX</td>
-    </tr>
-    <tr>
-      <th scope="row">11:00 AM</th>
-      <td colspan="2">Shared Lab &amp; Q&amp;A</td>
-    </tr>
-  </tbody>
-</table>
+Example
+<audio controls preload="metadata">
+  <source src="media/lesson-intro.ogg" type="audio/ogg" />
+  <source src="media/lesson-intro.mp3" type="audio/mpeg" />
+  Your browser does not support the audio element.
+</audio>
 
 
+5. Video (<video>)
+Embeds video files with poster frames and optional captions.
+poster: Preview image shown before playback starts.
+<track>: Subtitles/captions (.vtt files)—great accessibility habit to show early.
 
-for lines and borders to show i added styles CSS
+Example
+<video controls width="640" height="360" poster="images/video-thumb.jpg" preload="metadata">
+  <source src="media/vs-code-tour.mp4" type="video/mp4" />
+  <track src="captions/vs-code-tour-en.vtt" kind="captions" srclang="en" label="English" />
+  Your browser does not support embedded video.
+</video>
 
-<style>
-  .schedule-table {
-    border-collapse: collapse;
-    width: 100%;
-  }
-  .schedule-table th,
-  .schedule-table td {
-    border: 1px solid #333;
-    padding: 8px 12px;
-    text-align: left;
-  }
-  .schedule-table thead {
-    background-color: #f2f2f2;
-  }
-</style>
 
-<table class="schedule-table">
-  <caption>KayTech Academy — Weekly Class Schedule</caption>
-  <thead>
-    <tr>
-      <th scope="col">Day</th>
-      <th scope="col">Topic</th>
-      <th scope="col">Time</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">Monday</th>
-      <td>HTML Forms &amp; Validation</td>
-      <td>10:00 AM</td>
-    </tr>
-    <tr>
-      <th scope="row">Wednesday</th>
-      <td>Semantic HTML &amp; Tables</td>
-      <td>10:00 AM</td>
-    </tr>
-    <tr>
-      <th scope="row">Friday</th>
-      <td>Git &amp; GitHub Review</td>
-      <td>2:00 PM</td>
-    </tr>
-  </tbody>
-</table>
+6. Folder Structure & Classroom Traps
+Organize assets from Day 1 so relative paths stay clean:
+Case sensitivity: Windows ignores Campus.JPG vs. campus.jpg, but Linux servers and GitHub Pages do not—keep filenames lowercase with hyphens.
+Avoid autoplay with sound: Modern browsers block loud autoplaying media; if you ever demo autoplay, pair it with muted.
+
+kaytech-html-course/
+├── index.html
+├── day-07-media.html
+├── images/
+└── media/
+
+classwork 
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KayTech Academy | Media Lab</title>
+  </head>
+  <body>
+    <h1>Media Tags Demo (Same File Name: campus)</h1>
+
+    <!-- 1. Basic image -->
+    <img src="images/campus.jpg" alt="KayTech Academy campus" width="600" height="400" />
+
+    <!-- 2. Responsive picture (desktop swaps format/crop, falls back to img) -->
+    <picture>
+      <source srcset="images/campus.webp" type="image/webp" media="(min-width: 768px)" />
+      <img src="images/campus.jpg" alt="KayTech Academy campus" width="600" height="400" />
+    </picture>
+
+    <!-- 3. Captioned figure -->
+    <figure>
+      <img src="images/campus.jpg" alt="KayTech Academy campus" width="600" height="400" />
+      <figcaption>Campus view used for the Day 7 media exercise.</figcaption>
+    </figure>
+
+    <!-- 4. Audio player -->
+    <audio controls preload="metadata">
+      <source src="media/campus.mp3" type="audio/mpeg" />
+      Your browser does not support audio.
+    </audio>
+
+    <!-- 5. Video player with poster and captions -->
+    <video controls width="600" height="338" poster="images/campus.jpg" preload="metadata">
+      <source src="media/campus.mp4" type="video/mp4" />
+      <track src="media/campus.vtt" kind="captions" srclang="en" label="English" />
+      Your browser does not support video.
+    </video>
+  </body>
+</html>

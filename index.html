@@ -1,38 +1,39 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | Student Registration Form</title>
+    <title>KayTech Academy | Media Lab</title>
   </head>
   <body>
- <table>
-  <caption>KayTech Academy — Weekly Class Schedule</caption>
-  <thead>
-    <tr>
-      <th scope="col">Day</th>
-      <th scope="col">Topic</th>
-      <th scope="col">Time</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th scope="row">Monday</th>
-      <td>HTML Forms &amp; Validation</td>
-      <td>10:00 AM</td>
-    </tr>
-    <tr>
-      <th scope="row">Wednesday</th>
-      <td>Semantic HTML &amp; Tables</td>
-      <td>10:00 AM</td>
-    </tr>
-    <tr>
-      <th scope="row">Friday</th>
-      <td>Git &amp; GitHub Review</td>
-      <td>2:00 PM</td>
-    </tr>
-  </tbody>
-</table>
+    <h1>Media Tags Demo (Same File Name: campus)</h1>
 
+    <!-- 1. Basic image -->
+    <img src="images/campus.jpg" alt="KayTech Academy campus" width="600" height="400" />
+
+    <!-- 2. Responsive picture (desktop swaps format/crop, falls back to img) -->
+    <picture>
+      <source srcset="images/campus.webp" type="image/webp" media="(min-width: 768px)" />
+      <img src="images/campus.jpg" alt="KayTech Academy campus" width="600" height="400" />
+    </picture>
+
+    <!-- 3. Captioned figure -->
+    <figure>
+      <img src="images/campus.jpg" alt="KayTech Academy campus" width="600" height="400" />
+      <figcaption>Campus view used for the Day 7 media exercise.</figcaption>
+    </figure>
+
+    <!-- 4. Audio player -->
+    <audio controls preload="metadata">
+      <source src="media/campus.mp3" type="audio/mpeg" />
+      Your browser does not support audio.
+    </audio>
+
+    <!-- 5. Video player with poster and captions -->
+    <video controls width="600" height="338" poster="images/campus.jpg" preload="metadata">
+      <source src="media/campus.mp4" type="video/mp4" />
+      <track src="media/campus.vtt" kind="captions" srclang="en" label="English" />
+      Your browser does not support video.
+    </video>
   </body>
 </html>
