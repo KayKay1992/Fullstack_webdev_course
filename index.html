@@ -1,27 +1,58 @@
-<!-- This is a comment. The browser ignores it. -->
-<!--to automatically write the boiler plate you can use exclamation mark-->
-
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <nav aria-label="Lesson Navigation">
-  <a href="index.html">Home</a> |
-  <a href="#examples">Examples</a> |
-  <a href="https://kaytech.example" target="_blank" rel="noopener noreferrer" title="External site">
-    Student Portal
-  </a>
-</nav>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KayTech Academy | Student Registration Form</title>
+  </head>
+  <body>
+    <h1>Student Registration</h1>
 
-<main id="examples">
-  <h1>Links &amp; Attributes</h1>
-  <p>Need help? <a href="mailto:kennethnwankpa92@yahoo.com">Send an email</a>.</p>
-</main>
+    <form action="/register" method="POST">
+      <div>
+        <label for="full-name">Full Name:</label><br />
+        <input id="full-name" name="fullName" type="text" placeholder="Enter your full name" required />
+      </div>
+      <br />
 
-</body>
+      <div>
+        <label for="email">Email Address:</label><br />
+        <input id="email" name="email" type="email" placeholder="student@example.com" required />
+      </div>
+      <br />
+
+      <div>
+        <label for="password">Create Password:</label><br />
+        <input id="password" name="password" type="password" minlength="6" required />
+      </div>
+      <br />
+
+      <div>
+        <label for="track">Choose Your Track:</label><br />
+        <select id="track" name="track">
+          <option value="frontend">Frontend Web Development</option>
+          <option value="fullstack">Full Stack Web Development</option>
+          <option value="ai-automation">AI Automation</option>
+        </select>
+      </div>
+      <br />
+
+      <div>
+        <p>Class Schedule:</p>
+        <label><input type="radio" name="schedule" value="weekday" checked /> Weekday</label>
+        <label><input type="radio" name="schedule" value="weekend" /> Weekend</label>
+      </div>
+      <br />
+
+      <div>
+        <label>
+          <input type="checkbox" name="terms" required />
+          I agree to the academy guidelines
+        </label>
+      </div>
+      <br />
+
+      <button type="submit">Register Now</button>
+    </form>
+  </body>
 </html>
-
