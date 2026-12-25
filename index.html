@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -6,53 +6,34 @@
     <title>KayTech Academy | Student Registration Form</title>
   </head>
   <body>
-    <h1>Student Registration</h1>
+    <!-- Semantic: structure and meaning are obvious -->
+    <header>
+      <p>KayTech Academy</p>
+      <nav aria-label="Primary">
+        <a href="/courses">Courses</a>
+      </nav>
+    </header>
 
-    <form action="/register" method="POST">
-      <div>
-        <label for="full-name">Full Name:</label><br />
-        <input id="full-name" name="fullName" type="text" placeholder="Enter your full name" required />
-      </div>
-      <br />
+    <main>
+      <article>
+        <header>
+          <h1>Why Learn Node.js?</h1>
+          <time datetime="2026-12-25">December 25, 2026</time>
+        </header>
+        <p>
+          Server-side JavaScript lets you share mental models across frontend
+          and backend.
+        </p>
+      </article>
 
-      <div>
-        <label for="email">Email Address:</label><br />
-        <input id="email" name="email" type="email" placeholder="student@example.com" required />
-      </div>
-      <br />
+      <aside aria-label="Related Reading">
+        <h2>Next Lesson</h2>
+        <p>HTML Forms &amp; Validation</p>
+      </aside>
+    </main>
 
-      <div>
-        <label for="password">Create Password:</label><br />
-        <input id="password" name="password" type="password" minlength="6" required />
-      </div>
-      <br />
-
-      <div>
-        <label for="track">Choose Your Track:</label><br />
-        <select id="track" name="track">
-          <option value="frontend">Frontend Web Development</option>
-          <option value="fullstack">Full Stack Web Development</option>
-          <option value="ai-automation">AI Automation</option>
-        </select>
-      </div>
-      <br />
-
-      <div>
-        <p>Class Schedule:</p>
-        <label><input type="radio" name="schedule" value="weekday" checked /> Weekday</label>
-        <label><input type="radio" name="schedule" value="weekend" /> Weekend</label>
-      </div>
-      <br />
-
-      <div>
-        <label>
-          <input type="checkbox" name="terms" required />
-          I agree to the academy guidelines
-        </label>
-      </div>
-      <br />
-
-      <button type="submit">Register Now</button>
-    </form>
+    <footer>
+      <p>&copy; 2026 KayTech Academy</p>
+    </footer>
   </body>
 </html>
