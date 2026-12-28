@@ -1,11 +1,170 @@
-body {
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-  color: #1f2937;
+/* 1. Box-sizing & page baseline */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-.cta-button {
-  background-color: #d97706;
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.5;
+  background-color: #f3f5f8;
+  color: #16202a;
+}
+
+/* 2. Centered sheet layout */
+header,
+main {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+header {
+  background-color: #0b1f3a;
   color: #ffffff;
-  padding: 10px 18px;
+  padding: 1.5rem 1.75rem;
+  border-radius: 10px 10px 0 0;
+}
+
+header h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.65rem;
+}
+
+header p {
+  margin: 0;
+  color: #d6e0ec;
+  font-size: 0.95rem;
+}
+
+form {
+  background-color: #ffffff;
+  padding: 1.75rem;
+  border: 1px solid #d9e1e8;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+
+/* 3. Fieldset cards & section headings */
+fieldset {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin: 0 0 1.5rem;
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  color: #0b1f3a;
+}
+
+form > div:last-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* 4. Spacing between field wrappers */
+fieldset > div {
+  margin-bottom: 1rem;
+}
+
+fieldset > div:last-child {
+  margin-bottom: 0;
+}
+
+/* 5. Labels & controls */
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: #1e293b;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="url"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Inline choices (radio, checkbox, file) */
+fieldset > div > p {
+  margin: 0 0 0.45rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+fieldset label:has(input[type="radio"]),
+fieldset label:has(input[type="checkbox"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 400;
+  margin-right: 1rem;
+  margin-bottom: 0.35rem;
+  cursor: pointer;
+}
+
+input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0;
+}
+
+/* 6. Focus & validation states */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 1px;
+  border-color: #0b1f3a;
+}
+
+/* 7. Action buttons */
+button {
+  padding: 0.75rem 1.35rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+button[type="submit"] {
+  background-color: #0b1f3a;
+  color: #ffffff;
+}
+
+button[type="submit"]:hover {
+  background-color: #16345e;
+}
+
+button[type="reset"] {
+  background-color: #ffffff;
+  color: #334155;
+  border-color: #94a3b8;
+}
+
+button[type="reset"]:hover {
+  background-color: #f1f5f9;
 }

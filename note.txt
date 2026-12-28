@@ -1,17 +1,21 @@
-Job Application Form layout
+STYLING THE JOB APLLICATION FORM USING EXTERNAL CSS ELEMENT 
 
-<form action="/apply" method="POST" enctype="multipart/form-data"> — The container that collects all answers. action is where data is sent, POST keeps submitted data out of the URL, and enctype="multipart/form-data" allows file uploads (resume) to be sent.
+The external CSS walkthrough: a clean css/job-application.css stylesheet and the one-line <link> addition in day-10-job-application.html so students can see the exact same form transformed without changing its HTML structure.
 
-<fieldset> and <legend> — Groups related fields into three clear sections (Personal Information, Role & Experience, Documents & Motivation) with a built-in section title.
+1. Connect the Stylesheet in day-10-job-application.html
 
-<label for="..."> + <input id="..."> — Clicking the label focuses the input box, making the form easier to use on mobile and for screen readers.
+Add this inside <head> right after <title>:
+    <link rel="stylesheet" href="css/styles.css" />
 
-name="..." — The key sent to the backend for each answer (without name, that field's value is ignored on submit).
+2. External Stylesheet (css/job-application.css)
+i inputed the styles in styles.css file 
 
-Input types (text, email, tel, number, url, radio, file, checkbox) — Tell the browser what kind of input and keyboard/validation to show.
+3. Key External CSS Concepts to Highlight in Class
 
-<select> and <textarea> — Used for a fixed dropdown list of roles and a multi-line cover note.
+Attribute selectors (input[type="email"], button[type="submit"]) let you style specific inputs without adding dozens of extra classes to the HTML.
 
-required, min/max, accept — Built-in HTML validation that blocks empty submissions, limits experience years (0–30), and restricts uploads to .pdf, .doc, or .docx.
+Inheritance (font-family, color) flows from body down into paragraphs and headings, while form controls (input, select, button) need font-family: inherit because browsers lock their default font.
 
-<button type="submit"> vs. <button type="reset"> — submit sends the form; reset clears all fields back to their starting values.
+Descendant vs. direct-child combinators (fieldset > div, form > div:last-of-type) target the outer field wrappers while leaving inner groups alone.
+
+:focus-visible gives keyboard and form users a clear amber-gold ring without distracting mouse clicks.
