@@ -1,34 +1,71 @@
-HTML Entities, Head Metadata & Favicons (Lesson Note)
-1. HTML Entities (Escaping Special Characters)
+Introduction to CSS Styling (Lesson Note)
 
-Some characters have special meaning in HTML or aren't easy to type directly. Use an entity so the browser displays the character instead of parsing it:
+Now that the HTML module is wrapped up, students are ready for the transition to CSS (Cascading Style Sheets)—the layer that controls visual presentation without altering document structure.
 
-Character	Entity   	        When Students Need It
+How to Explain CSS to Students (The Analogy)
+If HTML is the skeleton and rooms of a house, CSS is the paint, lighting, furniture, and floor plan.
 
-<	         &lt;	            Showing a tag name in prose (&lt;section&gt;)
->	         &gt;	            Closing tag examples or comparisons
-&	         &amp;	            Ampersands in names/text (Q&amp;A)
-"	        &quot;	            Quotes inside text
-©	        &copy;	            Footer copyright lines
-₦	        &#8358;             Naira currency in plain HTML
+HTML says what exists (<h1>KayTech Academy</h1>, <button>Enroll</button>).
+CSS says how it looks (color, font size, spacing, borders, alignment).
+Rule syntax: A selector picks the element(s), and { property: value; } describes the styling rule.
 
-example
-<p>Use &lt;main&gt; once per page &amp; keep &copy; 2026 in the footer.</p>
+selector {
+  property: value;
+}
+
+1. Inline CSS
+Inline CSS applies a style directly to one single HTML element using its style attribute.
+
+<p style="color: #0f2942; font-size: 18px;">
+  Welcome to KayTech Academy &amp; Innovation Hub.
+</p>
+
+When to Use It (and When to Avoid It)
+Good for: Quick one-off tests, emails/HTML newsletters, or dynamic inline styles generated in code.
+Avoid for: Multi-page sites or shared components—it mixes structure with presentation, cannot be reused across files, and has higher specificity that makes overrides messy later.
+
+2. External CSS
+External CSS lives in a separate .css file (for example, styles.css or css/styles.css) and is connected to HTML inside <head> with <link rel="stylesheet" href="...">.
+
+create a css folder, and style.css file for instance and put this inside for testing 
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #1f2937;
+}
+
+.cta-button {
+  background-color: #d97706;
+  color: #ffffff;
+  padding: 10px 18px;
+}
+
+in index.HTML put this
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KayTech Academy | CSS Intro</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <h1>CSS Styling Basics</h1>
+    <button class="cta-button">Enroll Now</button>
+  </body>
+</html>
 
 
-CLASS EXAMPLE OF METADATA AND Favicons
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KayTech Academy | Full-Stack HTML Notes</title>
-  <meta name="description" content="Beginner-friendly HTML lessons from KayTech Academy." />
+Why External CSS Is the Standard
 
-  <!-- Browser tab icon (favicon) -->
-  <link rel="icon" href="images/favicon.ico" sizes="any" />
+Reusability: One stylesheet can style index.html, courses.html, forms.html, and every other page in the project.
+Caching & speed: Browsers download the .css file once and reuse it across visits.
+Clean separation: Keeps markup readable and lets students inspect/edit layout rules in one place.
 
-  <!-- Social / link-preview cards (WhatsApp, X, LinkedIn, Slack) -->
-  <meta property="og:title" content="KayTech Academy — HTML Module" />
-  <meta property="og:description" content="Boilerplate, forms, semantic HTML, tables, and media." />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="images/campus.jpg" />
-</head>
+3. Inline vs. External CSS at a Glance
+Feature	               Inline CSS	                       External CSS
+Where it lives  	Inside the style="..." attribute	In a separate .css file
+Scope	              Single element only	              Entire site (via <link>)
+Reuse across pages 	No (copy-paste per tag)	                     Yes
+Maintainability	    Low for larger projects                  	High
+Classroom verdict	    Quick demo only                 	Default workflow
