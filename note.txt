@@ -1,71 +1,17 @@
-Introduction to CSS Styling (Lesson Note)
+Job Application Form layout
 
-Now that the HTML module is wrapped up, students are ready for the transition to CSS (Cascading Style Sheets)—the layer that controls visual presentation without altering document structure.
+<form action="/apply" method="POST" enctype="multipart/form-data"> — The container that collects all answers. action is where data is sent, POST keeps submitted data out of the URL, and enctype="multipart/form-data" allows file uploads (resume) to be sent.
 
-How to Explain CSS to Students (The Analogy)
-If HTML is the skeleton and rooms of a house, CSS is the paint, lighting, furniture, and floor plan.
+<fieldset> and <legend> — Groups related fields into three clear sections (Personal Information, Role & Experience, Documents & Motivation) with a built-in section title.
 
-HTML says what exists (<h1>KayTech Academy</h1>, <button>Enroll</button>).
-CSS says how it looks (color, font size, spacing, borders, alignment).
-Rule syntax: A selector picks the element(s), and { property: value; } describes the styling rule.
+<label for="..."> + <input id="..."> — Clicking the label focuses the input box, making the form easier to use on mobile and for screen readers.
 
-selector {
-  property: value;
-}
+name="..." — The key sent to the backend for each answer (without name, that field's value is ignored on submit).
 
-1. Inline CSS
-Inline CSS applies a style directly to one single HTML element using its style attribute.
+Input types (text, email, tel, number, url, radio, file, checkbox) — Tell the browser what kind of input and keyboard/validation to show.
 
-<p style="color: #0f2942; font-size: 18px;">
-  Welcome to KayTech Academy &amp; Innovation Hub.
-</p>
+<select> and <textarea> — Used for a fixed dropdown list of roles and a multi-line cover note.
 
-When to Use It (and When to Avoid It)
-Good for: Quick one-off tests, emails/HTML newsletters, or dynamic inline styles generated in code.
-Avoid for: Multi-page sites or shared components—it mixes structure with presentation, cannot be reused across files, and has higher specificity that makes overrides messy later.
+required, min/max, accept — Built-in HTML validation that blocks empty submissions, limits experience years (0–30), and restricts uploads to .pdf, .doc, or .docx.
 
-2. External CSS
-External CSS lives in a separate .css file (for example, styles.css or css/styles.css) and is connected to HTML inside <head> with <link rel="stylesheet" href="...">.
-
-create a css folder, and style.css file for instance and put this inside for testing 
-body {
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-  color: #1f2937;
-}
-
-.cta-button {
-  background-color: #d97706;
-  color: #ffffff;
-  padding: 10px 18px;
-}
-
-in index.HTML put this
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | CSS Intro</title>
-    <link rel="stylesheet" href="css/styles.css" />
-  </head>
-  <body>
-    <h1>CSS Styling Basics</h1>
-    <button class="cta-button">Enroll Now</button>
-  </body>
-</html>
-
-
-Why External CSS Is the Standard
-
-Reusability: One stylesheet can style index.html, courses.html, forms.html, and every other page in the project.
-Caching & speed: Browsers download the .css file once and reuse it across visits.
-Clean separation: Keeps markup readable and lets students inspect/edit layout rules in one place.
-
-3. Inline vs. External CSS at a Glance
-Feature	               Inline CSS	                       External CSS
-Where it lives  	Inside the style="..." attribute	In a separate .css file
-Scope	              Single element only	              Entire site (via <link>)
-Reuse across pages 	No (copy-paste per tag)	                     Yes
-Maintainability	    Low for larger projects                  	High
-Classroom verdict	    Quick demo only                 	Default workflow
+<button type="submit"> vs. <button type="reset"> — submit sends the form; reset clears all fields back to their starting values.
