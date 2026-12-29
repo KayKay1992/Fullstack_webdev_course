@@ -1,21 +1,13 @@
-STYLING THE JOB APLLICATION FORM USING EXTERNAL CSS ELEMENT 
+STYLING THE JOB SIGN UP FORM USING EXTERNAL CSS CLASS AND ID 
 
-The external CSS walkthrough: a clean css/job-application.css stylesheet and the one-line <link> addition in day-10-job-application.html so students can see the exact same form transformed without changing its HTML structure.
+Here is a complete, brief Sign-Up Form example showing Classes (.) and IDs (#) side by side.
 
-1. Connect the Stylesheet in day-10-job-application.html
+1. HTML (day-11-signup-form.html)
+I worked on the html and wrote the sign up form layout
 
-Add this inside <head> right after <title>:
-    <link rel="stylesheet" href="css/styles.css" />
+2. CSS (css/signup.css)
+the css style is updated in the style file
 
-2. External Stylesheet (css/job-application.css)
-i inputed the styles in styles.css file 
-
-3. Key External CSS Concepts to Highlight in Class
-
-Attribute selectors (input[type="email"], button[type="submit"]) let you style specific inputs without adding dozens of extra classes to the HTML.
-
-Inheritance (font-family, color) flows from body down into paragraphs and headings, while form controls (input, select, button) need font-family: inherit because browsers lock their default font.
-
-Descendant vs. direct-child combinators (fieldset > div, form > div:last-of-type) target the outer field wrappers while leaving inner groups alone.
-
-:focus-visible gives keyboard and form users a clear amber-gold ring without distracting mouse clicks.
+Quick Classroom Takeaway
+Class (.field-input, .field-label): Styled once in CSS, reused across all 3 fields.
+ID (#signup-form, #form-title, #signup-btn): Used for one unique element each.

@@ -3,159 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy &amp; Innovation Hub | Job Application</title>
-        <link rel="stylesheet" href="css/styles.css" />
-
+    <title>KayTech Academy | Sign Up</title>
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <header>
-      <h1>Job Application Form</h1>
-      <p>KayTech Academy &amp; Innovation Hub &mdash; Full-Stack &amp; Engineering Roles</p>
-    </header>
+    <form id="signup-form" class="form-card" action="/signup" method="POST">
+      <h1 id="form-title">Create Account</h1>
 
-    <main>
-      <form action="/apply" method="POST" enctype="multipart/form-data">
-        <fieldset>
-          <legend>Personal Information</legend>
+      <label class="field-label" for="username">Full Name</label>
+      <input id="username" class="field-input" type="text" name="username" required />
 
-          <div>
-            <label for="full-name">Full Name</label>
-            <input
-              id="full-name"
-              name="fullName"
-              type="text"
-              placeholder="e.g. Chinedu Okafor"
-              required
-            />
-          </div>
+      <label class="field-label" for="email">Email Address</label>
+      <input id="email" class="field-input" type="email" name="email" required />
 
-          <div>
-            <label for="email">Email Address</label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="name@example.com"
-              required
-            />
-          </div>
+      <label class="field-label" for="password">Password</label>
+      <input id="password" class="field-input" type="password" name="password" required />
 
-          <div>
-            <label for="phone">Phone Number</label>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              placeholder="+234 810 310 8267"
-              required
-            />
-          </div>
-
-          <div>
-            <label for="location">City / State</label>
-            <input
-              id="location"
-              name="location"
-              type="text"
-              placeholder="e.g. Port Harcourt, Rivers State"
-              required
-            />
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Role &amp; Experience</legend>
-
-          <div>
-            <label for="role">Position Applying For</label>
-            <select id="role" name="role" required>
-              <option value="">Select a role</option>
-              <option value="frontend-dev">Frontend Developer</option>
-              <option value="fullstack-mern">Full-Stack MERN Developer</option>
-              <option value="ui-ux-designer">UI/UX Designer</option>
-              <option value="technical-instructor">Technical Instructor</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="experience">Years of Relevant Experience</label>
-            <input
-              id="experience"
-              name="experience"
-              type="number"
-              min="0"
-              max="30"
-              step="1"
-              value="0"
-              required
-            />
-          </div>
-
-          <div>
-            <label for="portfolio">Portfolio or GitHub URL</label>
-            <input
-              id="portfolio"
-              name="portfolioUrl"
-              type="url"
-              placeholder="https://github.com/username"
-            />
-          </div>
-
-          <div>
-            <p>Work Mode Preference</p>
-            <label>
-              <input type="radio" name="workMode" value="onsite" checked />
-              Onsite (Port Harcourt)
-            </label>
-            <label>
-              <input type="radio" name="workMode" value="hybrid" />
-              Hybrid
-            </label>
-            <label>
-              <input type="radio" name="workMode" value="remote" />
-              Remote
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>Documents &amp; Motivation</legend>
-
-          <div>
-            <label for="resume">CV / Resume (PDF or DOCX)</label>
-            <input
-              id="resume"
-              name="resume"
-              type="file"
-              accept=".pdf,.doc,.docx"
-              required
-            />
-          </div>
-
-          <div>
-            <label for="cover-note">Why should we hire you?</label>
-            <textarea
-              id="cover-note"
-              name="coverNote"
-              rows="5"
-              placeholder="Share 2-3 projects or real problems you have solved..."
-              required
-            ></textarea>
-          </div>
-
-          <div>
-            <label>
-              <input type="checkbox" name="consent" required />
-              I confirm that the details above are accurate and consent to application review.
-            </label>
-          </div>
-        </fieldset>
-
-        <div>
-          <button type="submit">Submit Application</button>
-          <button type="reset">Clear Form</button>
-        </div>
-      </form>
-    </main>
+      <button id="signup-btn" class="btn" type="submit">Sign Up</button>
+    </form>
   </body>
 </html>
