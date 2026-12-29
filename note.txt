@@ -1,37 +1,52 @@
-CSS Grid Layout (Lesson Note)
+CSS Flexbox (Lesson Note)
 
-CSS Grid Layout is a two-dimensional layout system in CSS that arranges elements into rows and columns at the same time. While earlier HTML table workarounds forced tabular markup onto non-tabular pages, Grid keeps your HTML semantic and lets external CSS control alignment, spanning, and responsiveness.
+Now that your students can build two-dimensional page structures with CSS Grid, it is time for CSS Flexbox (Flexible Box Layout). While Grid handles rows and columns together like graph paper, Flexbox is built for one-dimensional alignment—lining items up cleanly in a single row or a single column, distributing leftover space, and adapting to different screen widths automatically.
 
-What Is a Grid? (The Analogy)
+1. What Is CSS Flexbox? (The Analogy)
 
-Tell your students: A grid is graph paper laid over a page.
+Tell your students: If Grid is graph paper, Flexbox is a bookshelf.
 
-Horizontal lines and vertical lines intersect to form a coordinate system.
-You can drop a card into one square, stretch a banner across three columns, or name entire zones (header, sidebar, main, footer) without rewriting the HTML.
+You pick one direction for the shelf: horizontal (row) or vertical (column).
+The books (items) sit along that shelf.
+You decide how they space out (packed left, spread edge-to-edge, centered), whether they wrap onto the next shelf when the room gets narrow, and which book stretches to fill any empty gap.
 
-Features of CSS Grid Layout
+In real full-stack projects, Grid builds the outer page layout, while Flexbox aligns the pieces inside—navbars, button groups, card footers, search bars, and form rows.
 
-True 2D control: Controls horizontal rows and vertical columns simultaneously (unlike single-axis row/column flows).
+2. The Flexbox Model Concept
 
-Explicit + implicit tracks: You define the main columns/rows (grid-template-columns, grid-template-rows), and Grid automatically generates extra rows when content overflows.
+Flexbox is built on two roles and two axes. Once students picture these four ideas, every property clicks into place:
 
-Flexible sizing units: Supports fr (fractional free space), minmax(), auto, and repeat() so layouts adapt cleanly without brittle pixel math.
+Flex Container: The parent element where you set display: flex. It controls the layout rules for its children.
+Flex Items: The direct children of the flex container. They respond to alignment, wrapping, and sizing rules.
+Main Axis: The primary direction items flow (row = left-to-right; column = top-to-bottom). Controlled by justify-content.
+Cross Axis: The direction perpendicular to the main axis (row = top-to-bottom; column = left-to-right). Controlled by align-items.
 
-Explicit placement & spanning: Items can jump across tracks (grid-column: span 2) or map to named regions (grid-template-areas) independent of source order.
+3. Core Properties of Flexbox
 
-Clean gutters: gap, row-gap, and column-gap add spacing between tracks without outer-edge margin hacks.
+On the Flex Container (Parent)
+display: flex; — Turns on Flexbox for direct children.
+flex-direction — Sets the main axis: row (default), row-reverse, column, or column-reverse.
+justify-content — Aligns items along the main axis: flex-start, center, flex-end, space-between, space-around, space-evenly.
+align-items — Aligns items along the cross axis: stretch (default), flex-start, center, flex-end, baseline.
+flex-wrap — Allows items to drop to a new line instead of squishing: nowrap (default) or wrap.
+gap — Adds clean spacing between flex items without margin hacks.
 
-Overlap capability: Two grid items can intentionally occupy the same cells—useful for badges over cards or hero overlays.
+On the Flex Items (Children)
+flex-grow — Controls how much an item grows to absorb leftover space (e.g., 1 lets it expand; 0 keeps its natural size).
+flex-shrink — Controls whether an item shrinks when the container is too tight (1 by default).
+flex-basis — Sets the starting size of an item before extra space is distributed (like width for rows).
+flex (shorthand) — Combines grow, shrink, and basis in one line (e.g., flex: 1 or flex: 1 1 200px).
+align-self — Lets one specific item override the container's align-items rule.
+order — Changes visual order without editing the HTML (default is 0).
 
-Basic Terminologies
-Grid container: The parent element with display: grid (or display: inline-grid).
-Grid item: Direct children of the grid container that participate in the grid.
-Grid line: The dividing lines that make up the structure (numbered 1, 2, 3… on both axes, and also countable from the end as -1).
-Grid track: The space between two adjacent grid lines—either a single row or a single column.
-Grid cell: The smallest unit—the intersection of one row track and one column track (like one spreadsheet cell).
-Grid area: A rectangular block made of one or more adjacent grid cells (defined by line spans or grid-template-areas).
-Gutter (gap): The spacing track separating rows and columns.
+4. Hands-On Demo: Responsive Navigation Bar & Action Row
 
-Classroom Hands-On Demo: Course Dashboard Layout
-index.html 
-styles.css
+This is the exact pattern students will build in almost every real web app: a top navigation bar where the brand sits on the left, links sit in the center, and the CTA button sits on the right—plus a responsive feature strip below it.
+
+index.html and style.CSS
+
+5. Quick Live Experiments for Class
+
+Change .navbar's justify-content from space-between to center and space-around so students see the main axis redistribute space in real time.
+Change .nav-links's flex-direction to column to show how the main axis flips vertically.
+Resize the browser window slowly narrower to watch flex: 1 1 240px + flex-wrap: wrap drop the cards onto the next line with zero media queries.

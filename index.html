@@ -3,38 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | CSS Grid 2x2 Lab</title>
+    <title>KayTech Academy | CSS Flexbox Lab</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <section class="grid-container" aria-label="Student Portal Grid">
-      <!-- Box 1: Status badge + title -->
-      <div class="box">
-        <span class="badge">Cohort Active</span>
-        <h2>Full-Stack Track</h2>
-        <p>CSS layout systems in progress.</p>
-      </div>
+    <!-- Flexbox Demo 1: Navbar -->
+    <header class="navbar">
+      <a class="brand" href="#">KayTech Academy</a>
 
-      <!-- Box 2: Numeric KPI / metric -->
-      <div class="box box-metric">
-        <span class="label">Attendance</span>
-        <strong class="metric">94%</strong>
-        <span class="meta">14 of 15 labs submitted</span>
-      </div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#courses">Courses</a>
+        <a href="#labs">Daily Labs</a>
+        <a href="#community">Community</a>
+      </nav>
 
-      <!-- Box 3: Starter file / resource link -->
-      <div class="box">
-        <h2>Starter Repo</h2>
-        <p>Clone <code>day-14-grid-layout</code> and inspect the tracks.</p>
-        <a class="text-link" href="#readme">Open setup notes &rarr;</a>
-      </div>
+      <a class="nav-cta" href="#enroll">Enroll Now</a>
+    </header>
 
-      <!-- Box 4: Direct action / CTA -->
-      <div class="box box-cta">
-        <h2>Ready for Lab Check?</h2>
-        <p>Push your branch before class ends.</p>
-        <button class="btn" type="button">Commit &amp; Push</button>
-      </div>
-    </section>
+    <!-- Flexbox Demo 2: Responsive Highlight Strip -->
+    <main class="container">
+      <section class="highlight-row" aria-label="Program highlights">
+        <article class="highlight-card">
+          <h2>Hands-On Labs</h2>
+          <p>Daily day-xx builds focused on clean, semantic code.</p>
+        </article>
+
+        <article class="highlight-card">
+          <h2>Git Workflow</h2>
+          <p>Stage, commit, and push every lesson with clear messages.</p>
+        </article>
+
+        <article class="highlight-card">
+          <h2>Layout Systems</h2>
+          <p>Combine CSS Grid for structure with Flexbox for alignment.</p>
+        </article>
+      </section>
+    </main>
   </body>
 </html>

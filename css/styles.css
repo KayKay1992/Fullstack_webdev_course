@@ -6,106 +6,84 @@
 
 body {
   margin: 0;
-  padding: 2rem 1rem;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f3f5f8;
   color: #0f172a;
 }
 
-.grid-container {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  max-width: 780px;
-  margin-inline: auto;
+/* Demo 1: Navbar using Flexbox */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background-color: #0b1f3a;
+  color: #ffffff;
 }
 
-.box {
+.brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.nav-links a {
+  color: #d6e0ec;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+}
+
+.nav-cta {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  background-color: #d97706;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/* Demo 2: Flexible Card Row */
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding-inline: 1rem;
+}
+
+.highlight-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.highlight-card {
+  flex: 1 1 240px; /* Grow to fill space, shrink if needed, wrap below 240px */
   background-color: #ffffff;
   border: 1px solid #cbd5e1;
-  border-radius: 10px;
+  border-top: 4px solid #0b1f3a;
+  border-radius: 8px;
   padding: 1.25rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.5rem;
 }
 
-.box h2 {
-  margin: 0;
+.highlight-card h2 {
+  margin: 0 0 0.5rem;
   font-size: 1.15rem;
   color: #0b1f3a;
 }
 
-.box p {
+.highlight-card p {
   margin: 0;
   color: #475569;
   line-height: 1.5;
-}
-
-/* Box 1 accent */
-.badge {
-  align-self: flex-start;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  background-color: #fef3c7;
-  color: #92400e;
-}
-
-/* Box 2 metric */
-.box-metric .label,
-.box-metric .meta {
-  font-size: 0.875rem;
-  color: #64748b;
-}
-
-.metric {
-  font-size: 2.25rem;
-  line-height: 1.1;
-  color: #0b1f3a;
-}
-
-/* Box 3 link */
-.text-link {
-  color: #0b1f3a;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.text-link:hover {
-  text-decoration: underline;
-}
-
-/* Box 4 CTA */
-.box-cta {
-  background-color: #0b1f3a;
-  border-color: #0b1f3a;
-  color: #ffffff;
-}
-
-.box-cta h2,
-.box-cta p {
-  color: #ffffff;
-}
-
-.btn {
-  align-self: flex-start;
-  margin-top: 0.25rem;
-  padding: 0.6rem 1rem;
-  border: 0;
-  border-radius: 6px;
-  background-color: #d97706;
-  color: #ffffff;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-@media (max-width: 640px) {
-  .grid-container {
-    grid-template-columns: 1fr;
-  }
 }
