@@ -30,3 +30,30 @@ legend {
   background-color: #0b1f3a;
   color: #ffffff;
 }
+
+.box-demo {
+  /* 4. MARGIN AREA: 32px gap outside the border */
+  margin: 32px auto;
+
+  /* 3. BORDER AREA: 4px solid frame */
+  border: 4px solid #0b1f3a;
+  border-radius: 8px;
+
+  /* 2. PADDING AREA: 24px inner cushion */
+  padding: 24px;
+
+  /* 1. CONTENT AREA: capped at 360px total width including border + padding */
+  width: 360px;
+  background-color: #f8fafc;
+}
+
+.box-title {
+  margin: 0 0 12px;
+  color: #0b1f3a;
+}
+
+.box-copy {
+  margin: 0;
+  background-color: #fef3c7; /* Highlights content text box inside the padding */
+  padding: 8px;
+}
