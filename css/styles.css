@@ -1,59 +1,111 @@
-/* Base reset */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* Shared typography across labels & legends */
-label,
-legend {
-  font-weight: 600;
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f3f5f8;
+  color: #0f172a;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.box {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.box h2 {
+  margin: 0;
+  font-size: 1.15rem;
   color: #0b1f3a;
 }
 
-/* Attribute selector narrows text-like controls cleanly */
-.form-card :is(input[type="text"], input[type="email"], input[type="password"], select) {
-  width: 100%;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid #94a3b8;
-  border-radius: 6px;
+.box p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.5;
 }
 
-/* Direct-child layout rule */
-.form-card > .field-group {
-  margin-bottom: 1rem;
+/* Box 1 accent */
+.badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: #fef3c7;
+  color: #92400e;
 }
 
-/* Unique landmark override */
-#signup-btn {
+/* Box 2 metric */
+.box-metric .label,
+.box-metric .meta {
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+.metric {
+  font-size: 2.25rem;
+  line-height: 1.1;
+  color: #0b1f3a;
+}
+
+/* Box 3 link */
+.text-link {
+  color: #0b1f3a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+/* Box 4 CTA */
+.box-cta {
   background-color: #0b1f3a;
+  border-color: #0b1f3a;
   color: #ffffff;
 }
 
-.box-demo {
-  /* 4. MARGIN AREA: 32px gap outside the border */
-  margin: 32px auto;
-
-  /* 3. BORDER AREA: 4px solid frame */
-  border: 4px solid #0b1f3a;
-  border-radius: 8px;
-
-  /* 2. PADDING AREA: 24px inner cushion */
-  padding: 24px;
-
-  /* 1. CONTENT AREA: capped at 360px total width including border + padding */
-  width: 360px;
-  background-color: #f8fafc;
+.box-cta h2,
+.box-cta p {
+  color: #ffffff;
 }
 
-.box-title {
-  margin: 0 0 12px;
-  color: #0b1f3a;
+.btn {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background-color: #d97706;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.box-copy {
-  margin: 0;
-  background-color: #fef3c7; /* Highlights content text box inside the padding */
-  padding: 8px;
+@media (max-width: 640px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
 }

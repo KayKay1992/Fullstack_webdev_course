@@ -1,36 +1,37 @@
-The CSS Box Model (Lesson Note)
+CSS Grid Layout (Lesson Note)
 
-Every HTML element—whether a heading, paragraph, button, or form card—is rendered as a rectangular box. The CSS Box Model defines the four concentric layers that control that box's size, spacing, and visual boundary.
+CSS Grid Layout is a two-dimensional layout system in CSS that arranges elements into rows and columns at the same time. While earlier HTML table workarounds forced tabular markup onto non-tabular pages, Grid keeps your HTML semantic and lets external CSS control alignment, spanning, and responsiveness.
 
-How to Explain It (The Analogy)
+What Is a Grid? (The Analogy)
 
-Think of a framed certificate shipped inside a parcel.
+Tell your students: A grid is graph paper laid over a page.
 
-Content is the certificate itself.
-Padding is the matting inside the frame keeping the edges from touching the glass.
-Border is the wooden frame around the certificate.
-Margin is the bubble wrap / empty buffer outside the frame keeping it away from neighboring parcels.
+Horizontal lines and vertical lines intersect to form a coordinate system.
+You can drop a card into one square, stretch a banner across three columns, or name entire zones (header, sidebar, main, footer) without rewriting the HTML.
 
-The Four Areas of the Box Model
+Features of CSS Grid Layout
 
-Content area: The innermost zone where actual text, images, form inputs, or child elements live. Setting width and height targets this area in standard content-box mode, and it carries the element's background color.
+True 2D control: Controls horizontal rows and vertical columns simultaneously (unlike single-axis row/column flows).
 
-Padding area: The inner cushion sitting between the content and the border. It shows the element's background color, gives text breathing room, and—under box-sizing: border-box—is absorbed inside your declared width and height (shrinking the inner content space rather than blowing up the outer box).
+Explicit + implicit tracks: You define the main columns/rows (grid-template-columns, grid-template-rows), and Grid automatically generates extra rows when content overflows.
 
-Border area: The visible or invisible frame wrapping the content and padding. It is configured with border-width, border-style, and border-color, shows background color underneath if translucent or dashed, and is also included inside the declared box size when border-box is active.
+Flexible sizing units: Supports fr (fractional free space), minmax(), auto, and repeat() so layouts adapt cleanly without brittle pixel math.
 
-Margin area: The outer buffer around the border that pushes neighboring elements away. It is always transparent (never takes background-color or box-sizing: border-box), and vertical margins between stacked block elements can collapse—two adjacent 24px vertical margins overlap into 24px, not 48px.
+Explicit placement & spanning: Items can jump across tracks (grid-column: span 2) or map to named regions (grid-template-areas) independent of source order.
 
-2. box-sizing: Why border-box Saves Layouts
+Clean gutters: gap, row-gap, and column-gap add spacing between tracks without outer-edge margin hacks.
 
-By default (content-box), width: 300px plus padding: 20px plus border: 4px produces a 348px-wide box—a classic cause of unexpected horizontal overflow.
+Overlap capability: Two grid items can intentionally occupy the same cells—useful for badges over cards or hero overlays.
 
-Setting box-sizing: border-box (usually on *, *::before, *::after) locks the rendered width to 300px by absorbing padding and border inside that budget.
+Basic Terminologies
+Grid container: The parent element with display: grid (or display: inline-grid).
+Grid item: Direct children of the grid container that participate in the grid.
+Grid line: The dividing lines that make up the structure (numbered 1, 2, 3… on both axes, and also countable from the end as -1).
+Grid track: The space between two adjacent grid lines—either a single row or a single column.
+Grid cell: The smallest unit—the intersection of one row track and one column track (like one spreadsheet cell).
+Grid area: A rectangular block made of one or more adjacent grid cells (defined by line spans or grid-template-areas).
+Gutter (gap): The spacing track separating rows and columns.
 
-3. Classroom Example Covering All Four Areas
- index.html file
- styles at styles.css file 
-
-4. Quick Classroom Check & Commit
-
-Have students open DevTools → Computed on .box-demo, change padding from 24px to 48px, and observe that the outer 360px footprint stays locked while the inner text area tightens.
+Classroom Hands-On Demo: Course Dashboard Layout
+index.html 
+styles.css
