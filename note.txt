@@ -1,38 +1,36 @@
-CSS Loader Animations (Lesson Note)
+Cascade, Specificity & Stacking Context (z-index) (Lesson Note)
 
-Now that your students have built a sticky, accessible navigation bar, the next micro-interaction lesson is CSS Loader Animations. In full-stack applications, loaders bridge the gap during API fetches, form submissions, or route changes—giving users instant feedback that work is in progress without freezing the tab.
+Now that your students have built navigation bars, loaders, transitions, keyframes, and visual effects, this lesson solves the two bugs that eat up hours in real front-end work: why a rule won't apply (cascade & specificity) and why a modal or badge stays trapped behind another element even with z-index: 99999 (stacking contexts).
 
-How to Explain Loaders to Students (The Analogy)
+How to Explain Them to Students (The Analogies)
 
-Tell your students: A loader is a status receipt, not a centerpiece.
+Cascade & Specificity — Chain of Command: When two rules target the same element, CSS checks origin/layers first, then specificity (inline > ID > class/attribute/pseudo-class > element/pseudo-element), and only uses source order as a tie-breaker.
+Stacking Context — Sealed Folders: z-index only compares siblings inside the same stacking context. A child with z-index: 99999 inside a z-index: 1 card can never jump over a z-index: 2 sibling card outside it.
 
-A spinner says "a request is still in flight."
-A skeleton shimmer says "the layout shape is ready, data is filling in."
-Good loaders never steal attention from the content once it arrives—and they always respect reduced motion.
+1. Core Rules & Senior Habits
+Specificity Hierarchy (Low → High):
+Element / pseudo-element selectors (p, ::after)
+Class, attribute, and pseudo-class selectors (.nav-link, [type="email"], :hover)
+ID selectors (#enroll) — keep for unique landmarks or JS hooks, not styling
+Inline style="..." attributes
+!important — reserve for emergencies or utility overrides; never use it to paper over bad selectors
+Cascade Layers (@layer): Group styles into explicit tiers (e.g., @layer reset, tokens, base, components, overrides;) so third-party or base rules stay cleanly below component rules without specificity inflation.
 
+What Creates a Stacking Context:
+Root <html> element
+Positioned elements (position: relative/absolute/fixed/sticky) with a z-index other than auto
+Flex/Grid items with a z-index other than auto
+Compositor/effect triggers: opacity less than 1, transform (not none), filter, backdrop-filter, clip-path, isolation: isolate
+Senior Fix for Trapped Modals/Tooltips: Use isolation: isolate on component roots when you want predictable internal layering, and render top-level modals/drawers outside clipped or transformed cards.
 
-1. Core Patterns & Production Rules
+2. Classroom Hands-On Demo: Specificity Collision & Trapped z-index
 
-Ring Spinner (border + border-top-color): Uses a circular border with one accented arc rotated by @keyframes (transform: rotate(360deg)). Fast, tiny, and zero asset dependencies.
+This day-24-cascade-stacking.html lab follows your day-xx + /css structure and lets students inspect both a specificity override and a trapped badge side by side.
 
-Staggered Dots / Bars: Uses animation-delay across sibling elements (nth-child or --i) so indicators wave instead of pulsing in unison.
-
-Skeleton Shimmer: Pairs a placeholder block with a sliding gradient (transform: translateX()) to mimic incoming cards or tables.
-
-Accessibility & Semantics:
-
-Wrap live loading regions in role="status" and aria-live="polite" (or visually hidden text like Loading labs...) so screen readers announce progress.
-Mark decorative sub-elements (dots, rings) with aria-hidden="true".
-Disable looping motion inside @media (prefers-reduced-motion: reduce) and keep a static fallback indicator.
-Performance Rule: Rotate and translate on the compositor (transform). Avoid animating margin, width, or heavy box-shadow loops across large areas.
-
-2. Classroom Hands-On Demo: Spinner, Dot Wave & Skeleton Loader
-
-This day-23-loaders.html lab matches the day-xx + /css folder convention and lets students compare three real-world loading states side by side.
 
 3. Classroom Classwork & Commit
 
-Have students run two quick checks before pushing:
+Have students run two quick DevTools checks:
 
-Change .spinner-ring timing from linear to ease-in-out and explain why spinners feel jerky without linear.
-Toggle prefers-reduced-motion: reduce in DevTools Rendering and verify the loaders freeze cleanly instead of vanishing.
+Move #lesson-status from @layer overrides into @layer base and observe .status-pill.is-featured flipping back—proving layer order outranks ID specificity.
+Change .card-low-context from z-index: 1 to z-index: 3 (leaving .trapped-badge at 9999) and watch the badge jump cleanly over Card B.

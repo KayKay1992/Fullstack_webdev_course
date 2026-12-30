@@ -3,51 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | CSS Loader Animations Lab</title>
+    <title>KayTech Academy | Cascade &amp; Stacking Context Lab</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <main class="loaders-shell">
+    <main class="lab-shell">
       <header class="lab-header">
-        <h1>CSS Loader Animations</h1>
-        <p>Compare ring spinners, staggered dot waves, and skeleton placeholders.</p>
+        <h1>Cascade, Specificity &amp; Stacking Context</h1>
+        <p>Inspect why <code>@layer</code> beats specificity hacks and why <code>z-index</code> has boundaries.</p>
       </header>
 
-      <section class="loader-grid" aria-label="Loader patterns">
-        <!-- 1. Ring Spinner -->
-        <article class="loader-card">
-          <h2>Ring Spinner</h2>
-          <div class="loader-stage" role="status" aria-live="polite">
-            <span class="spinner-ring" aria-hidden="true"></span>
-            <span class="sr-only">Syncing student submissions</span>
-          </div>
-          <p>Best for inline buttons and compact API checks.</p>
+      <!-- 1. Cascade & Specificity drill -->
+      <section class="panel" aria-label="Specificity test">
+        <h2>Part A: Specificity &amp; Cascade</h2>
+        <p id="lesson-status" class="status-pill is-featured">Cohort Status: Active</p>
+      </section>
+
+      <!-- 2. Stacking Context trap -->
+      <section class="stack-stage" aria-label="Stacking context comparison">
+        <article class="card card-low-context">
+          <span class="trapped-badge">z-index: 9999 (inside z: 1)</span>
+          <h3>Card A (Stacking Context: 1)</h3>
+          <p>
+            Even with <code>z-index: 9999</code>, this badge cannot rise above Card B because Card
+            A's own stacking context is <code>1</code>.
+          </p>
         </article>
 
-        <!-- 2. Staggered Dots -->
-        <article class="loader-card">
-          <h2>Dot Wave</h2>
-          <div class="loader-stage" role="status" aria-live="polite">
-            <span class="dots-loader" aria-hidden="true">
-              <span style="--i: 0;"></span>
-              <span style="--i: 1;"></span>
-              <span style="--i: 2;"></span>
-            </span>
-            <span class="sr-only">Waiting for mentor feedback</span>
-          </div>
-          <p>Uses <code>animation-delay</code> on each dot for rhythmic pacing.</p>
-        </article>
-
-        <!-- 3. Skeleton Placeholder -->
-        <article class="loader-card">
-          <h2>Skeleton Card</h2>
-          <div class="skeleton-card" role="status" aria-live="polite">
-            <div class="skeleton-line is-short"></div>
-            <div class="skeleton-line"></div>
-            <div class="skeleton-line is-medium"></div>
-            <span class="sr-only">Loading course module card</span>
-          </div>
-          <p>Reduces layout shift while JSON payloads arrive.</p>
+        <article class="card card-high-context">
+          <h3>Card B (Stacking Context: 2)</h3>
+          <p>
+            Because Card B sits in the same parent stacking context at <code>z-index: 2</code>, it
+            covers Card A's badge.
+          </p>
         </article>
       </section>
     </main>
