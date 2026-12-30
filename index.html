@@ -3,41 +3,63 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | CSS Flexbox Lab</title>
+    <title>KayTech Academy | CSS Positioning Lab</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <!-- Flexbox Demo 1: Navbar -->
-    <header class="navbar">
-      <a class="brand" href="#">KayTech Academy</a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#courses">Courses</a>
-        <a href="#labs">Daily Labs</a>
-        <a href="#community">Community</a>
-      </nav>
-
-      <a class="nav-cta" href="#enroll">Enroll Now</a>
+    <!-- FIXED: Pinned to the viewport while scrolling -->
+    <header class="fixed-topbar">
+      <span class="brand">KayTech Academy &mdash; Position Lab</span>
+      <span class="tag">position: fixed</span>
     </header>
 
-    <!-- Flexbox Demo 2: Responsive Highlight Strip -->
-    <main class="container">
-      <section class="highlight-row" aria-label="Program highlights">
-        <article class="highlight-card">
-          <h2>Hands-On Labs</h2>
-          <p>Daily day-xx builds focused on clean, semantic code.</p>
+    <main class="page-shell">
+      <!-- STATIC: Normal document flow -->
+      <section class="panel static-panel">
+        <span class="pill">position: static</span>
+        <h1>CSS Positioning Walkthrough</h1>
+        <p>
+          This header card sits in normal flow. Scroll down to see the fixed bar stay locked,
+          the relative card create an anchor frame, and the absolute badge sit on its corner.
+        </p>
+      </section>
+
+      <!-- RELATIVE (parent anchor) + ABSOLUTE (corner badge) -->
+      <section class="cards-grid">
+        <article class="course-card relative-anchor">
+          <span class="abs-badge">position: absolute</span>
+          <h2>Full-Stack MERN</h2>
+          <p>
+            This card uses <code>position: relative</code> so the badge anchors to this card's
+            top-right corner instead of the whole screen.
+          </p>
         </article>
 
-        <article class="highlight-card">
-          <h2>Git Workflow</h2>
-          <p>Stage, commit, and push every lesson with clear messages.</p>
-        </article>
-
-        <article class="highlight-card">
-          <h2>Layout Systems</h2>
-          <p>Combine CSS Grid for structure with Flexbox for alignment.</p>
+        <article class="course-card">
+          <h2>Subsea Engineering Lab</h2>
+          <p>
+            Standard card in flow. Notice how the neighboring card's <code>absolute</code> badge
+            does not push this card down.
+          </p>
         </article>
       </section>
+
+      <!-- Extra scroll height so students can test fixed behavior -->
+      <section class="panel scroll-notes">
+        <h2>Scroll Verification Notes</h2>
+        <p>
+          Open DevTools and toggle <code>top</code> / <code>right</code> on <code>.abs-badge</code>.
+          Then test removing <code>position: relative</code> from <code>.relative-anchor</code> to
+          watch the badge escape to the outer page boundary.
+        </p>
+        <p class="spacer-copy">
+          Keep scrolling: notice how <code>.fixed-topbar</code> remains visible at the top edge
+          while <code>.help-fab</code> stays anchored at the bottom-right corner.
+        </p>
+      </section>
     </main>
+
+    <!-- FIXED: Floating action button pinned to viewport -->
+    <button class="help-fab" type="button">Mentor Help (fixed)</button>
   </body>
 </html>

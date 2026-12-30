@@ -6,84 +6,128 @@
 
 body {
   margin: 0;
+  /* Reserve space so .fixed-topbar does not overlap the first section */
+  padding-top: 84px;
+  padding-bottom: 96px;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f3f5f8;
   color: #0f172a;
 }
 
-/* Demo 1: Navbar using Flexbox */
-.navbar {
+/* 1. FIXED: Viewport-locked top bar */
+.fixed-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
   padding: 1rem 1.5rem;
   background-color: #0b1f3a;
   color: #ffffff;
+  border-bottom: 3px solid #d97706;
 }
 
-.brand {
-  font-size: 1.2rem;
+.fixed-topbar .brand {
   font-weight: 700;
-  color: #ffffff;
-  text-decoration: none;
 }
 
-.nav-links {
-  display: flex;
-  gap: 1.25rem;
-}
-
-.nav-links a {
-  color: #d6e0ec;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.nav-links a:hover {
-  color: #ffffff;
-}
-
-.nav-cta {
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
+.fixed-topbar .tag {
+  font-size: 0.8rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
   background-color: #d97706;
   color: #ffffff;
-  text-decoration: none;
   font-weight: 700;
 }
 
-/* Demo 2: Flexible Card Row */
-.container {
-  max-width: 960px;
-  margin: 2rem auto;
+.page-shell {
+  max-width: 880px;
+  margin-inline: auto;
   padding-inline: 1rem;
-}
-
-.highlight-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
   gap: 1.25rem;
 }
 
-.highlight-card {
-  flex: 1 1 240px; /* Grow to fill space, shrink if needed, wrap below 240px */
+/* 2. STATIC: Explicit reminder of default flow */
+.static-panel {
+  position: static;
   background-color: #ffffff;
   border: 1px solid #cbd5e1;
-  border-top: 4px solid #0b1f3a;
-  border-radius: 8px;
-  padding: 1.25rem;
+  border-radius: 10px;
+  padding: 1.5rem;
 }
 
-.highlight-card h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.15rem;
+.pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background-color: #e2e8f0;
   color: #0b1f3a;
+  margin-bottom: 0.5rem;
 }
 
-.highlight-card p {
-  margin: 0;
-  color: #475569;
-  line-height: 1.5;
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.course-card {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+/* 3. RELATIVE: Keeps slot in grid, acts as coordinate parent */
+.relative-anchor {
+  position: relative;
+  border-color: #0b1f3a;
+}
+
+/* 4. ABSOLUTE: Anchored to .relative-anchor */
+.abs-badge {
+  position: absolute;
+  top: -12px;
+  right: 14px;
+  z-index: 10;
+  background-color: #0b1f3a;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 2px solid #d97706;
+}
+
+.scroll-notes {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.spacer-copy {
+  min-height: 420px;
+}
+
+/* FIXED: Bottom-right floating widget */
+.help-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 100;
+  padding: 0.75rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: #d97706;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(11, 31, 58, 0.25);
 }
