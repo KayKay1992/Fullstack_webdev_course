@@ -3,53 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | CSS Navigation Bar Lab</title>
+    <title>KayTech Academy | CSS Loader Animations Lab</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="nav-shell">
-        <a class="brand-mark" href="#top">
-          <span class="brand-badge" aria-hidden="true">KT</span>
-          <span>KayTech Academy</span>
-        </a>
+    <main class="loaders-shell">
+      <header class="lab-header">
+        <h1>CSS Loader Animations</h1>
+        <p>Compare ring spinners, staggered dot waves, and skeleton placeholders.</p>
+      </header>
 
-        <nav class="primary-nav" aria-label="Primary navigation">
-          <ul class="nav-list">
-            <li><a class="nav-link is-active" href="#courses" aria-current="page">Courses</a></li>
-            <li><a class="nav-link" href="#labs">Daily Labs</a></li>
-            <li><a class="nav-link" href="#workflow">Git Workflow</a></li>
-          </ul>
-        </nav>
+      <section class="loader-grid" aria-label="Loader patterns">
+        <!-- 1. Ring Spinner -->
+        <article class="loader-card">
+          <h2>Ring Spinner</h2>
+          <div class="loader-stage" role="status" aria-live="polite">
+            <span class="spinner-ring" aria-hidden="true"></span>
+            <span class="sr-only">Syncing student submissions</span>
+          </div>
+          <p>Best for inline buttons and compact API checks.</p>
+        </article>
 
-        <div class="nav-actions">
-          <a class="nav-cta" href="#enroll">Enroll Now</a>
-        </div>
-      </div>
-    </header>
+        <!-- 2. Staggered Dots -->
+        <article class="loader-card">
+          <h2>Dot Wave</h2>
+          <div class="loader-stage" role="status" aria-live="polite">
+            <span class="dots-loader" aria-hidden="true">
+              <span style="--i: 0;"></span>
+              <span style="--i: 1;"></span>
+              <span style="--i: 2;"></span>
+            </span>
+            <span class="sr-only">Waiting for mentor feedback</span>
+          </div>
+          <p>Uses <code>animation-delay</code> on each dot for rhythmic pacing.</p>
+        </article>
 
-    <main id="top" class="page-content">
-      <section id="courses" class="section-card">
-        <h1>CSS Navigation Bar</h1>
-        <p>
-          Inspect how Flexbox spaces brand identity, navigation links, and the primary CTA while
-          preserving keyboard focus states.
-        </p>
-      </section>
-
-      <section id="labs" class="section-card">
-        <h2>Daily Labs</h2>
-        <p>Click this link from the top bar—<code>scroll-margin-top</code> prevents header overlap.</p>
-      </section>
-
-      <section id="workflow" class="section-card">
-        <h2>Git Workflow</h2>
-        <p>Keep each day's HTML and CSS isolated under <code>day-xx</code> and <code>css/</code>.</p>
-      </section>
-
-      <section id="enroll" class="section-card">
-        <h2>Enroll Now</h2>
-        <p>Cohort registration checkpoint for students completing the CSS unit.</p>
+        <!-- 3. Skeleton Placeholder -->
+        <article class="loader-card">
+          <h2>Skeleton Card</h2>
+          <div class="skeleton-card" role="status" aria-live="polite">
+            <div class="skeleton-line is-short"></div>
+            <div class="skeleton-line"></div>
+            <div class="skeleton-line is-medium"></div>
+            <span class="sr-only">Loading course module card</span>
+          </div>
+          <p>Reduces layout shift while JSON payloads arrive.</p>
+        </article>
       </section>
     </main>
   </body>
