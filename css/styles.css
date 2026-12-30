@@ -6,143 +6,145 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
   padding: 2rem 1rem;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f3f5f8;
   color: #0f172a;
 }
 
-.lab-shell {
-  width: 100%;
-  max-width: 480px;
+.effects-shell {
+  max-width: 920px;
+  margin-inline: auto;
+  display: grid;
+  gap: 1.5rem;
 }
 
-/* Card uses explicit longhand transition properties for teaching clarity */
-.transition-card {
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-top: 5px solid #0b1f3a;
-  border-radius: 12px;
-  padding: 1.75rem;
-  box-shadow: 0 8px 20px rgb(11 31 58 / 0.06);
-
-  transition-property: transform, box-shadow, border-top-color;
-  transition-duration: 260ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: 0ms;
+/* Polygon clip-path + layered depth */
+.clipped-hero {
+  min-height: 300px;
+  padding: 2.5rem;
+  display: grid;
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 20%, rgb(217 119 6 / 0.85), transparent 45%),
+    linear-gradient(135deg, #0b1f3a 0%, #163a6b 65%, #0b1f3a 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 92% 100%, 0 100%);
 }
 
-.transition-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 34px rgb(11 31 58 / 0.14);
-  border-top-color: #d97706;
+/* Frosted glass card with fallback background */
+.glass-panel {
+  max-width: 540px;
+  padding: 1.5rem 1.75rem;
+  border-radius: 14px;
+  background-color: rgb(11 31 58 / 0.78);
+  backdrop-filter: blur(12px) saturate(135%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  color: #ffffff;
+  box-shadow:
+    0 2px 6px rgb(11 31 58 / 0.18),
+    0 18px 36px rgb(11 31 58 / 0.28);
 }
 
-.card-tag {
+.effect-chip {
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25rem 0.6rem;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  background-color: #fef3c7;
-  color: #92400e;
+  background-color: #d97706;
+  color: #ffffff;
   margin-bottom: 0.75rem;
 }
 
-.transition-card h1 {
+.glass-panel h1 {
   margin: 0 0 0.5rem;
-  font-size: 1.45rem;
+  font-size: 1.75rem;
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.35);
+}
+
+.glass-panel p {
+  margin: 0;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 0.92);
+}
+
+.effects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.effect-card {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+  box-shadow: 0 8px 20px rgb(11 31 58 / 0.06);
+}
+
+.effect-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
   color: #0b1f3a;
 }
 
-.transition-card p {
-  margin: 0 0 1.25rem;
+.effect-card p {
+  margin: 0;
   color: #475569;
   line-height: 1.55;
 }
 
-.quick-enroll {
+/* Blend mode showcase */
+.blend-stage {
+  height: 150px;
+  border-radius: 10px;
   display: grid;
-  gap: 0.6rem;
+  place-items: center;
+  background: linear-gradient(120deg, #0b1f3a, #d97706);
 }
 
-.input-label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #0b1f3a;
+.blend-mark {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: #e2e8f0;
+  mix-blend-mode: screen;
 }
 
-.email-input {
+/* Filter + drop-shadow showcase */
+.filter-stage {
+  height: 150px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #0b1f3a;
+}
+
+.filtered-thumb {
   width: 100%;
-  padding: 0.7rem 0.85rem;
-  border: 1.5px solid #94a3b8;
-  border-radius: 8px;
-  font-size: 1rem;
-  outline: none;
-  transition:
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(85%) contrast(1.05);
+  transition: filter 260ms ease, transform 260ms ease;
 }
 
-.email-input:focus-visible {
-  border-color: #0b1f3a;
-  box-shadow: 0 0 0 4px rgb(217 119 6 / 0.25);
-}
-
-.action-row {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
-}
-
-.btn-primary {
-  flex: 1;
-  padding: 0.75rem 1rem;
-  border: 0;
-  border-radius: 8px;
-  background-color: #0b1f3a;
-  color: #ffffff;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    background-color 200ms ease,
-    transform 160ms ease;
-}
-
-.btn-primary:hover {
-  background-color: #d97706;
-  transform: translateY(-1px);
-}
-
-/* Secondary button demonstrates transition-delay on hover only */
-.btn-secondary {
-  padding: 0.75rem 1rem;
-  border: 1.5px solid #0b1f3a;
-  border-radius: 8px;
-  color: #0b1f3a;
-  text-decoration: none;
-  font-weight: 700;
-  transition:
-    background-color 200ms ease 0ms,
-    color 200ms ease 0ms;
-}
-
-.btn-secondary:hover {
-  background-color: #0b1f3a;
-  color: #ffffff;
-  transition-delay: 90ms;
+.effect-card:hover .filtered-thumb,
+.effect-card:focus-within .filtered-thumb {
+  filter: grayscale(0%) contrast(1.12) drop-shadow(0 8px 16px rgb(11 31 58 / 0.25));
+  transform: scale(1.03);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .transition-card,
-  .email-input,
-  .btn-primary,
-  .btn-secondary {
+  .filtered-thumb {
     transition: none;
+  }
+
+  .effect-card:hover .filtered-thumb,
+  .effect-card:focus-within .filtered-thumb {
+    transform: none;
   }
 }

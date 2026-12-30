@@ -3,35 +3,51 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | CSS Transitions Lab</title>
+    <title>KayTech Academy | Advanced CSS Effects Lab</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <main class="lab-shell">
-      <article class="transition-card">
-        <span class="card-tag">Day 20 Lab</span>
-        <h1>CSS Transition Properties</h1>
-        <p>
-          Test hover lift, focus ring expansion, and delayed button feedback without writing
-          JavaScript.
-        </p>
+    <main class="effects-shell">
+      <!-- 1. clip-path hero + backdrop-filter glass card -->
+      <section class="clipped-hero" aria-label="Featured lab banner">
+        <div class="glass-panel">
+          <span class="effect-chip">Day 21 Effects Lab</span>
+          <h1>Advanced CSS Effects</h1>
+          <p>
+            Combines <code>clip-path</code> geometry, <code>backdrop-filter</code> glass,
+            layered shadows, and blend modes.
+          </p>
+        </div>
+      </section>
 
-        <form class="quick-enroll" action="#" method="post">
-          <label class="input-label" for="student-email">Student Email</label>
-          <input
-            id="student-email"
-            class="email-input"
-            type="email"
-            placeholder="student@kaytech.edu.ng"
-            required
-          />
-
-          <div class="action-row">
-            <button class="btn-primary" type="submit">Join Cohort</button>
-            <a class="btn-secondary" href="#notes">Syllabus</a>
+      <!-- 2. filter & mix-blend-mode comparison -->
+      <section class="effects-grid" aria-label="Effect comparisons">
+        <article class="effect-card">
+          <div class="blend-stage" aria-hidden="true">
+            <span class="blend-mark">KAYTECH</span>
           </div>
-        </form>
-      </article>
+          <h2>mix-blend-mode</h2>
+          <p>
+            Watch how <code>mix-blend-mode: screen</code> interacts with the navy-to-amber
+            backdrop beneath the wordmark.
+          </p>
+        </article>
+
+        <article class="effect-card">
+          <div class="filter-stage">
+            <img
+              class="filtered-thumb"
+              src="images/hero-img.jpg"
+              alt="Students inspecting code on laptops during a KayTech Academy lab"
+            />
+          </div>
+          <h2>filter &amp; drop-shadow</h2>
+          <p>
+            Hover to lift <code>grayscale()</code> into full color and boost contrast without
+            editing the source file.
+          </p>
+        </article>
+      </section>
     </main>
   </body>
 </html>

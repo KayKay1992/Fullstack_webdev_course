@@ -1,44 +1,34 @@
-CSS Transitions (Lesson Note)
+CSS Effects — Advanced (Lesson Note)
 
-Now that students have seen @keyframes timelines and 3D choreography in Day 19, CSS Transitions close the gap for interactive UI polish. Unlike @keyframes—which play multi-step timelines on their own—a transition interpolates an element between two states (such as default → :hover, :focus-visible, or a toggled class) whenever a property changes.
+Now that students have covered @keyframes, 3D transforms, and transition-* properties, Advanced CSS Effects focus on compositing, masking, and pixel filters—the visual layer that turns flat cards and banners into modern editorial UIs without heavy image-editing tools.
 
-How to Explain Transitions to Students (The Analogy)
+How to Explain Advanced Effects to Students (The Analogy)
 
-Tell your students: A transition is a dimmer switch; @keyframes is a programmed light show.
+Tell your students: Layout is architecture; advanced CSS effects are cinematography.
 
-Flipping :hover without a transition snaps the light on immediately.
-Adding a transition smoothly fades the brightness, border glow, or lift over a set duration—and automatically reverses when the user moves away.
+clip-path cuts the camera frame (like a diagonal wipe or polygon mask).
+backdrop-filter puts frosted glass between the lens and the background.
+filter grades the image itself (contrast, brightness, blur, drop-shadow()).
+mix-blend-mode controls how ink or overlays combine with whatever sits underneath.
 
-1. The Four CSS Transition Properties
-transition-property — Names which properties interpolate (e.g., transform, background-color, box-shadow). Prefer explicit lists over all so accidental layout/color changes don't lag.
-transition-duration — How long the change takes (150ms, 0.25s, 400ms). Required; 0s is the default, so nothing animates without it.
-transition-timing-function — Pacing curve during the change (ease, ease-out, cubic-bezier(0.22, 1, 0.36, 1)).
-transition-delay — Wait time before interpolation starts (useful for staggered hover cues or preventing accidental flicker).
-
-Shorthand Syntax
-/* property | duration | timing-function | delay */
-transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
-
-/* Multiple transitions separated by commas */
-transition:
-  transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-  background-color 180ms ease,
-  box-shadow 220ms ease;
+1. Core Advanced Effects & Performance Rules
+clip-path — Crops an element to a shape (polygon(), inset(), circle()) without altering its underlying HTML. Great for angled hero headers and reveal masks.
+backdrop-filter — Blurs or tints content behind a translucent element (blur(12px) saturate(140%)). Always pair with a semi-transparent fallback background-color for browsers or settings where backdrop blur is unsupported.
+filter — Applies element-level grading (brightness(), contrast(), grayscale(), drop-shadow()). Use filter: drop-shadow() on transparent PNGs/SVGs instead of box-shadow, which boxes the rectangular bounds.
+mix-blend-mode — Defines how an element blends with overlapping layers (multiply darkens light backgrounds, screen lifts dark ones, difference creates high-contrast editorial marks).
+Layered box-shadow & text-shadow — Stack a tight contact shadow with a soft ambient shadow for believable elevation; add subtle text-shadow only when photo contrast needs an extra edge.
 
 
-Senior Habits to Enforce
-Entry vs. exit asymmetry: Put a longer/snappier transition on the base rule so un-hovering exits cleanly, and optionally override transition-delay only inside :hover (e.g., a subtle underline or tooltip delay).
-Not every property transitions: Discrete values (display, grid-template-areas) still snap unless paired with modern discrete-animation rules, so stick to transform, opacity, color, background-color, border-color, and box-shadow.
-Respect reduced motion: Disable transitions inside @media (prefers-reduced-motion: reduce).
+Senior Guardrails
+Keep backdrop-filter and large blur() radii limited to focused surfaces (navbars, modals, feature badges)—stacking them across full-page grids stresses mobile GPUs.
+Verify text contrast after blending or clipping so decorative polish never breaks legibility.
 
-2. Classroom Hands-On Demo: Interactive Course Card & Form Controls
 
-This day-20-transitions.html lab applies individual transition-* properties and comma-separated shorthands across a button, an input field, and a course card so students can see exact timing differences in DevTools.
+2. Classroom Hands-On Demo: Clipped Hero, Frosted Overlay & Blend Mark
 
-. Classroom Classwork & Commit
+This day-21-css-effects.html lab follows the day-xx + /css convention and lets students inspect polygon clipping, frosted glass, element filters, and blend modes in one file.
 
-Have students test three quick checks in DevTools:
-
-Change .transition-card's transition-duration to 1200ms and move the cursor in and out quickly to see interpolation mid-flight.
-Add a 150ms delay to .btn-primary on :hover and compare it against .btn-secondary.
-Confirm keyboard navigation by tabbing straight into #student-email to check the box-shadow focus ring.
+3. Classroom Classwork (10-Minute Check)
+Test fallback resilience: Toggle off backdrop-filter in DevTools and verify .glass-panel stays readable via rgb(11 31 58 / 0.78).
+Swap blend modes: Change .blend-mark from mix-blend-mode: screen to multiply and difference, noting where contrast fails.
+Check clip-path bounds: Resize to 375px width and confirm no text inside .glass-panel gets clipped by the bottom-right diagonal cut.
