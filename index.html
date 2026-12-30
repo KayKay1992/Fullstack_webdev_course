@@ -3,25 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | CSS Background Images Lab</title>
+    <title>KayTech Academy | CSS Keyframes Lab</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <main class="page-shell">
-      <section class="hero-banner" aria-label="Course hero">
-        <span class="hero-tag">Day 17 Lab</span>
-        <h1>CSS Background Images</h1>
-        <p>Layer a dark scrim over an image so high-contrast typography stays legible.</p>
-        <a class="hero-btn" href="#lab-notes">Inspect Rules</a>
-      </section>
+    <main class="stage">
+      <article class="lab-card">
+        <div class="status-row">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="status-label">Lab Session Live</span>
+        </div>
 
-      <section id="lab-notes" class="pattern-card">
-        <h2>Tiled Texture &amp; Fallback</h2>
+        <h1>CSS Keyframes Animation</h1>
         <p>
-          Swap <code>assets/campus-hero.jpg</code> for any local photo in your repo, and test
-          <code>contain</code> vs. <code>cover</code> in DevTools.
+          Hover over the card to pause the beacon pulse, or inspect <code>@keyframes</code> in
+          DevTools Animations to scrub the timeline.
         </p>
-      </section>
+
+        <div class="progress-track" aria-label="Module completion">
+          <div class="progress-fill"></div>
+        </div>
+      </article>
     </main>
   </body>
 </html>

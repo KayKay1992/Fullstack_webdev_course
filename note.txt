@@ -1,49 +1,49 @@
-CSS Background Images (Lesson Note)
+CSS Keyframes Animation (Lesson Note)
 
-Now that your students can position elements with static, relative, absolute, and fixed, the next visual styling skill is CSS Background Images. In production UIs, background-image handles decorative hero banners, subtle dot/grid textures, and layered dark gradients behind headings—while <img> stays reserved for real content photos and diagrams that need alt text.
+Now that your students can style surfaces with CSS colors, background images, and positioning, the next polish layer is CSS Keyframes Animation. While transition only interpolates between a start state and an end state when something triggers it (like :hover), @keyframes lets you choreograph multi-step timelines, loop ambient indicators, and run entrance motion automatically without writing JavaScript.
 
-How to Explain Background Images to Students (The Analogy)
+How to Explain @keyframes to Students (The Analogy)
 
-Tell your students: An <img> tag is a framed photo hanging on the wall; a CSS background-image is wallpaper pasted behind the furniture.
+Tell your students: Keyframes are a flipbook storyboard.
 
-Text, buttons, and badges can sit right on top of it without extra wrapper hacks.
-Because it is decorative presentation rather than document content, it belongs in your external .css file.
+You don't draw every single frame between 0% and 100%.
+You draw the key poses—starting stance (0% or from), mid-action beat (50%), and final landing (100% or to)—and the browser fills in the in-between frames smoothly.
 
-1. Basic background-* Properties
-background-image — Loads one or more images via url("...") or CSS gradients (linear-gradient(), radial-gradient()). You can stack them—the first listed sits on top.
-background-size — Controls scaling: cover fills the box without distortion (may crop edges), contain fits the whole image inside (may leave gaps), or explicit lengths (100% auto, 32px 32px).
-background-repeat — Controls tiling: no-repeat (heroes/logos), repeat (default), repeat-x, or repeat-y.
-background-position — Anchors the focal point: center, top right, 50% 20%, or pixel offsets.
-background-attachment — Controls scroll locking: scroll (default, moves with the box) or fixed (locks to the viewport for parallax-style banners; use sparingly on mobile).
-background-color — Fallback paint shown while the image loads, where it is transparent, or if the path fails.
-background (shorthand) — Combines color, image, position, size, repeat, and attachment in one rule—keep background-size paired with a slash after position (e.g., center / cover).
+1. @keyframes Syntax
 
-2. Classroom Hands-On Demo: Hero Banner + Subtle Pattern Card
+@keyframes animation-name {
+  from {
+    /* Optional starting properties (same as 0%) */
+  }
 
-This day-17-backgrounds.html lab shows two real-world patterns: a gradient-over-photo hero banner (so white text stays readable) and a tiled CSS background pattern on a secondary card.
+  50% {
+    /* Midpoint state */
+  }
 
-3. Classroom Classwork & Commit
+  to {
+    /* Optional ending properties (same as 100%) */
+  }
+}
 
-Have students verify relative path resolution—because the stylesheet lives in css/backgrounds-demo.css, url("../assets/campus-hero.jpg") steps up one folder to the project root before entering assets/.
 
-CSS Colors (Lesson Note)
+Connecting Keyframes to an Element (animation-*)
+animation-name — Links the element to the @keyframes rule.
+animation-duration — How long one cycle takes (e.g., 1.2s, 600ms). Required for the animation to play.
+animation-timing-function — Pacing curve between keyframes (ease, ease-in-out, linear, cubic-bezier(...)).
+animation-delay — Pause before the first cycle starts.
+animation-iteration-count — Number of repeats (1, 3, or infinite).
+animation-direction — normal, reverse, alternate (ping-pong back and forth), or alternate-reverse.
+animation-fill-mode — What styles stick before/after playback (forwards holds the final keyframe, both applies from during delay and to after finish).
+animation-play-state — running or paused (handy on :hover or :focus-visible).
 
-Building on the day-17-backgrounds.html hero-and-pattern lab, CSS Colors control foreground text, borders, outlines, backgrounds, and gradient overlays. In production CSS, picking the right color syntax is about two things: contrast for readability and alpha transparency for layering UI elements cleanly.
+Senior Performance Rule
 
-How to Explain Color Formats to Students (The Analogy)
+Stick to compositor-friendly properties—transform and opacity—whenever possible. Animating width, top, left, or margin forces layout recalculation and causes stutter on lower-powered devices.
 
-Tell your students: Every CSS color format describes the same light recipe—just written in a different notation.
+2. Classroom Hands-On Demo: Live Cohort Status Pulse & Card Entrance
 
-Named colors are shorthand nicknames (white, navy).
-Hex is compact base-16 RGB (#0b1f3a).
-rgb() / rgba() (and modern slash syntax like rgb(11 31 58 / 0.85)) let you dial in exact red, green, and blue channels plus opacity.
-hsl() / hsla() (or hsl(hue sat% light% / alpha)) are the friendliest for teaching palettes because you can brighten or darken a brand color without changing its hue.
-1. Core CSS Color Formats & Properties
-Named colors: Human-readable keywords (rebeccapurple, transparent, currentColor). Great for quick prototyping; currentColor is especially useful for borders and SVG icons that should match text color.
-Hexadecimal (#RRGGBB / #RRGGBBAA): Six (or eight) hex digits representing red, green, and blue (#0b1f3a = midnight navy, #d97706 = amber gold).
-rgb() & Modern Alpha: Explicit red/green/blue channels from 0 to 255. Modern CSS supports rgb(11 31 58 / 0.92) as well as legacy rgba(11, 31, 58, 0.92).
-hsl() & Modern Alpha: Hue (0–360deg), saturation (0–100%), lightness (0–100%), plus optional / alpha. Ideal for hover states and tinted surfaces.
-Where color applies: color (text & currentColor), background-color, border-color, outline-color, and gradient stops inside background-image.
-2. Applying CSS Colors to the Day 17 Hero & Pattern Example
+This day-18-keyframes.html lab pairs a one-shot card entrance (forwards) with a looping live-status indicator (infinite alternate) and respects prefers-reduced-motion so students build accessible motion from day one.
 
-Keep the day-17-backgrounds.html markup intact, and update css/backgrounds-demo.css to showcase Hex, RGB/alpha, HSL/alpha, and currentColor side by side.
+3. Classroom Check & Commit
+
+Have students open DevTools → Animations (or slow playback to 25% / 10%), pause the page, and notice how animation-fill-mode: forwards keeps .progress-fill settled instead of snapping back to 0.

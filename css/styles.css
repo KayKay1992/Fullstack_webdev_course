@@ -6,82 +6,128 @@
 
 body {
   margin: 0;
-  padding: 2rem 1rem;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   background-color: #f3f5f8;
   color: #0f172a;
 }
 
-.page-shell {
-  max-width: 860px;
-  margin-inline: auto;
-  display: grid;
-  gap: 1.5rem;
+/* 1. Multi-step entrance using transform + opacity */
+@keyframes card-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-/* Layered gradient scrim + photographic background */
-.hero-banner {
-  min-height: 300px;
-  padding: 2.25rem;
-  border-radius: 12px;
-  color: #ffffff;
-  background-color: #0b1f3a;
-  background-image:
-    linear-gradient(120deg, rgba(11, 31, 58, 0.92), rgba(11, 31, 58, 0.55)),
-    url("../images/hero-img.jpg");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 0.75rem;
+/* 2. Looping beacon pulse */
+@keyframes beacon-pulse {
+  from {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 1;
+  }
 }
 
-.hero-tag {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background-color: #d97706;
+/* 3. Bar sweep using scaleX (avoids animating width) */
+@keyframes bar-sweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.75);
+  }
 }
 
-.hero-banner h1,
-.hero-banner p {
-  margin: 0;
-  max-width: 52ch;
-}
-
-.hero-btn {
-  margin-top: 0.5rem;
-  padding: 0.65rem 1.15rem;
-  border-radius: 6px;
+.lab-card {
+  width: 100%;
+  max-width: 460px;
   background-color: #ffffff;
-  color: #0b1f3a;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-/* Repeating dot-grid background using a CSS gradient tile */
-.pattern-card {
-  padding: 1.75rem;
-  border-radius: 12px;
   border: 1px solid #cbd5e1;
-  background-color: #ffffff;
-  background-image: radial-gradient(#cbd5e1 1.25px, transparent 1.25px);
-  background-size: 20px 20px;
-  background-repeat: repeat;
+  border-top: 5px solid #0b1f3a;
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: 0 12px 28px rgb(11 31 58 / 0.08);
+
+  animation-name: card-enter;
+  animation-duration: 650ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
 }
 
-.pattern-card h2 {
-  margin: 0 0 0.5rem;
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
   color: #0b1f3a;
 }
 
-.pattern-card p {
-  margin: 0;
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #d97706;
+  animation: beacon-pulse 900ms ease-in-out 0s infinite alternate;
+}
+
+.lab-card:hover .live-dot {
+  animation-play-state: paused;
+}
+
+.lab-card h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+  color: #0b1f3a;
+}
+
+.lab-card p {
+  margin: 0 0 1.25rem;
   line-height: 1.6;
+  color: #475569;
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #0b1f3a;
+  transform-origin: left center;
+  animation: bar-sweep 1.1s ease-out 250ms forwards;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .lab-card,
+  .live-dot,
+  .progress-fill {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .progress-fill {
+    width: 75%;
+  }
 }
