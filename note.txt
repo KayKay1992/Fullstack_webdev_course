@@ -1,34 +1,29 @@
-CSS Effects — Advanced (Lesson Note)
+CSS Navigation Bar (Lesson Note)
 
-Now that students have covered @keyframes, 3D transforms, and transition-* properties, Advanced CSS Effects focus on compositing, masking, and pixel filters—the visual layer that turns flat cards and banners into modern editorial UIs without heavy image-editing tools.
+Now that your students can lay out 2D grids, position overlays, layer visual effects, and animate interactive states, the next core UI component is the CSS Navigation Bar. A navigation bar is the persistent link header (typically <header> wrapping <nav>) that lets users move between primary views, jump to sections, and trigger key actions across a site.
 
-How to Explain Advanced Effects to Students (The Analogy)
+How to Explain a Navigation Bar to Students (The Analogy)
 
-Tell your students: Layout is architecture; advanced CSS effects are cinematography.
+Tell your students: A navigation bar is the signpost at a roundabout.
 
-clip-path cuts the camera frame (like a diagonal wipe or polygon mask).
-backdrop-filter puts frosted glass between the lens and the background.
-filter grades the image itself (contrast, brightness, blur, drop-shadow()).
-mix-blend-mode controls how ink or overlays combine with whatever sits underneath.
-
-1. Core Advanced Effects & Performance Rules
-clip-path — Crops an element to a shape (polygon(), inset(), circle()) without altering its underlying HTML. Great for angled hero headers and reveal masks.
-backdrop-filter — Blurs or tints content behind a translucent element (blur(12px) saturate(140%)). Always pair with a semi-transparent fallback background-color for browsers or settings where backdrop blur is unsupported.
-filter — Applies element-level grading (brightness(), contrast(), grayscale(), drop-shadow()). Use filter: drop-shadow() on transparent PNGs/SVGs instead of box-shadow, which boxes the rectangular bounds.
-mix-blend-mode — Defines how an element blends with overlapping layers (multiply darkens light backgrounds, screen lifts dark ones, difference creates high-contrast editorial marks).
-Layered box-shadow & text-shadow — Stack a tight contact shadow with a soft ambient shadow for believable elevation; add subtle text-shadow only when photo contrast needs an extra edge.
+Brand identity tells you where you are.
+Primary links tell you which roads lead to each destination.
+One primary CTA points to the action the product cares about most—without crowding the lane.
 
 
-Senior Guardrails
-Keep backdrop-filter and large blur() radii limited to focused surfaces (navbars, modals, feature badges)—stacking them across full-page grids stresses mobile GPUs.
-Verify text contrast after blending or clipping so decorative polish never breaks legibility.
+1. Why It Is Important in Real Projects
+Discoverability & retention: Clear, predictable labels reduce bounce rates and keep first-time visitors from getting lost.
+Semantic & keyboard accessibility: Using <nav aria-label="..."> and real <a> links gives screen readers landmarks and enables Tab / Shift+Tab traversal, paired with visible :focus-visible outlines.
+Responsive discipline: A desktop bar that doesn't wrap or stack cleanly breaks mobile layouts and pushes CTAs off-screen.
+Performance & stability: Fixed/sticky bars need explicit height clearance (scroll-margin-top for anchor jumps) so headings aren't hidden under the header.
 
+2. Hands-On Demo: KayTech Academy Navigation Bar
 
-2. Classroom Hands-On Demo: Clipped Hero, Frosted Overlay & Blend Mark
+This day-22-navbar.html lab follows the day-xx + /css convention, uses Flexbox for single-axis alignment, pairs :hover with :focus-visible, and includes scroll-margin-top so anchor jumps clear the bar cleanly.
 
-This day-21-css-effects.html lab follows the day-xx + /css convention and lets students inspect polygon clipping, frosted glass, element filters, and blend modes in one file.
+3. Classroom Classwork & Commit
 
-3. Classroom Classwork (10-Minute Check)
-Test fallback resilience: Toggle off backdrop-filter in DevTools and verify .glass-panel stays readable via rgb(11 31 58 / 0.78).
-Swap blend modes: Change .blend-mark from mix-blend-mode: screen to multiply and difference, noting where contrast fails.
-Check clip-path bounds: Resize to 375px width and confirm no text inside .glass-panel gets clipped by the bottom-right diagonal cut.
+Have students run two quick checks before committing:
+
+Press Tab across the header and confirm every link and .nav-cta shows the amber :focus-visible ring.
+Click #workflow, then temporarily remove scroll-margin-top: 92px from .section-card to see how sticky headers clip anchor targets.

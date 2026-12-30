@@ -3,50 +3,53 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | Advanced CSS Effects Lab</title>
+    <title>KayTech Academy | CSS Navigation Bar Lab</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <main class="effects-shell">
-      <!-- 1. clip-path hero + backdrop-filter glass card -->
-      <section class="clipped-hero" aria-label="Featured lab banner">
-        <div class="glass-panel">
-          <span class="effect-chip">Day 21 Effects Lab</span>
-          <h1>Advanced CSS Effects</h1>
-          <p>
-            Combines <code>clip-path</code> geometry, <code>backdrop-filter</code> glass,
-            layered shadows, and blend modes.
-          </p>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand-mark" href="#top">
+          <span class="brand-badge" aria-hidden="true">KT</span>
+          <span>KayTech Academy</span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <ul class="nav-list">
+            <li><a class="nav-link is-active" href="#courses" aria-current="page">Courses</a></li>
+            <li><a class="nav-link" href="#labs">Daily Labs</a></li>
+            <li><a class="nav-link" href="#workflow">Git Workflow</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="nav-cta" href="#enroll">Enroll Now</a>
         </div>
+      </div>
+    </header>
+
+    <main id="top" class="page-content">
+      <section id="courses" class="section-card">
+        <h1>CSS Navigation Bar</h1>
+        <p>
+          Inspect how Flexbox spaces brand identity, navigation links, and the primary CTA while
+          preserving keyboard focus states.
+        </p>
       </section>
 
-      <!-- 2. filter & mix-blend-mode comparison -->
-      <section class="effects-grid" aria-label="Effect comparisons">
-        <article class="effect-card">
-          <div class="blend-stage" aria-hidden="true">
-            <span class="blend-mark">KAYTECH</span>
-          </div>
-          <h2>mix-blend-mode</h2>
-          <p>
-            Watch how <code>mix-blend-mode: screen</code> interacts with the navy-to-amber
-            backdrop beneath the wordmark.
-          </p>
-        </article>
+      <section id="labs" class="section-card">
+        <h2>Daily Labs</h2>
+        <p>Click this link from the top bar—<code>scroll-margin-top</code> prevents header overlap.</p>
+      </section>
 
-        <article class="effect-card">
-          <div class="filter-stage">
-            <img
-              class="filtered-thumb"
-              src="images/hero-img.jpg"
-              alt="Students inspecting code on laptops during a KayTech Academy lab"
-            />
-          </div>
-          <h2>filter &amp; drop-shadow</h2>
-          <p>
-            Hover to lift <code>grayscale()</code> into full color and boost contrast without
-            editing the source file.
-          </p>
-        </article>
+      <section id="workflow" class="section-card">
+        <h2>Git Workflow</h2>
+        <p>Keep each day's HTML and CSS isolated under <code>day-xx</code> and <code>css/</code>.</p>
+      </section>
+
+      <section id="enroll" class="section-card">
+        <h2>Enroll Now</h2>
+        <p>Cohort registration checkpoint for students completing the CSS unit.</p>
       </section>
     </main>
   </body>
