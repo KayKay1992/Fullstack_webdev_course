@@ -3,40 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | Cascade &amp; Stacking Context Lab</title>
+    <title>KayTech Academy | Responsive Media Queries Lab</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <main class="lab-shell">
-      <header class="lab-header">
-        <h1>Cascade, Specificity &amp; Stacking Context</h1>
-        <p>Inspect why <code>@layer</code> beats specificity hacks and why <code>z-index</code> has boundaries.</p>
-      </header>
+    <header class="site-header">
+      <div class="container header-bar">
+        <a class="brand" href="#top">KayTech Academy</a>
+        <nav class="nav" aria-label="Course sections">
+          <a href="#tracks">Tracks</a>
+          <a href="#workflow">Workflow</a>
+          <a class="cta" href="#enroll">Enroll</a>
+        </nav>
+      </div>
+    </header>
 
-      <!-- 1. Cascade & Specificity drill -->
-      <section class="panel" aria-label="Specificity test">
-        <h2>Part A: Specificity &amp; Cascade</h2>
-        <p id="lesson-status" class="status-pill is-featured">Cohort Status: Active</p>
+    <main id="top" class="container page-main">
+      <section class="hero" aria-label="Responsive overview">
+        <span class="tag">Day 25 Lab</span>
+        <h1>Mobile-First Media Queries</h1>
+        <p>
+          Resize from <code>375px</code> to <code>1280px</code> in DevTools to watch navigation,
+          typography, and track cards adapt.
+        </p>
       </section>
 
-      <!-- 2. Stacking Context trap -->
-      <section class="stack-stage" aria-label="Stacking context comparison">
-        <article class="card card-low-context">
-          <span class="trapped-badge">z-index: 9999 (inside z: 1)</span>
-          <h3>Card A (Stacking Context: 1)</h3>
-          <p>
-            Even with <code>z-index: 9999</code>, this badge cannot rise above Card B because Card
-            A's own stacking context is <code>1</code>.
-          </p>
+      <section id="tracks" class="tracks-grid" aria-label="Course tracks">
+        <article class="track-card">
+          <h2>Full-Stack Web</h2>
+          <p>Semantic HTML, modular CSS, Git workflows, and MERN engineering.</p>
         </article>
+        <article class="track-card">
+          <h2>AI Automation</h2>
+          <p>Self-hosted n8n pipelines, API integrations, and structured prompts.</p>
+        </article>
+        <article class="track-card">
+          <h2>Cybersecurity</h2>
+          <p>Threat modeling, hardening fundamentals, and defensive lab drills.</p>
+        </article>
+      </section>
 
-        <article class="card card-high-context">
-          <h3>Card B (Stacking Context: 2)</h3>
-          <p>
-            Because Card B sits in the same parent stacking context at <code>z-index: 2</code>, it
-            covers Card A's badge.
-          </p>
-        </article>
+      <section id="workflow" class="note-band">
+        <h2>Breakpoint Rule</h2>
+        <p>
+          Keep base CSS mobile-first, layer <code>@media (min-width: ...)</code> breakpoints, and
+          verify <code>scrollWidth &lt;= clientWidth</code> at every width.
+        </p>
       </section>
     </main>
   </body>

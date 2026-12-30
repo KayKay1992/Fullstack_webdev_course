@@ -1,36 +1,37 @@
-Cascade, Specificity & Stacking Context (z-index) (Lesson Note)
+Responsive Web Design & Media Queries (Lesson Note)
 
-Now that your students have built navigation bars, loaders, transitions, keyframes, and visual effects, this lesson solves the two bugs that eat up hours in real front-end work: why a rule won't apply (cascade & specificity) and why a modal or badge stays trapped behind another element even with z-index: 99999 (stacking contexts).
+Now that your students understand cascade layers, specificity, and stacking contexts, the final CSS polish before JavaScript is Mobile-First Responsive Design with Media Queries. In full-stack UIs, responsive CSS ensures a single codebase adapts cleanly from compact phones (360px–480px) to tablets and wide desktop monitors—without horizontal overflow or cramped tap targets.
 
-How to Explain Them to Students (The Analogies)
+How to Explain Media Queries to Students (The Analogy)
 
-Cascade & Specificity — Chain of Command: When two rules target the same element, CSS checks origin/layers first, then specificity (inline > ID > class/attribute/pseudo-class > element/pseudo-element), and only uses source order as a tie-breaker.
-Stacking Context — Sealed Folders: z-index only compares siblings inside the same stacking context. A child with z-index: 99999 inside a z-index: 1 card can never jump over a z-index: 2 sibling card outside it.
+Tell your students: Media queries are conditional rules for screen geometry.
+
+Start by designing the simplest, single-column phone layout (your base CSS).
+Use @media (min-width: ...) to opt into multi-column grids, wider spacing, or richer navigation as extra viewport width becomes available.
+Think of it as progressive enhancement for layout—never shrinking a desktop page down with hacks.
 
 1. Core Rules & Senior Habits
-Specificity Hierarchy (Low → High):
-Element / pseudo-element selectors (p, ::after)
-Class, attribute, and pseudo-class selectors (.nav-link, [type="email"], :hover)
-ID selectors (#enroll) — keep for unique landmarks or JS hooks, not styling
-Inline style="..." attributes
-!important — reserve for emergencies or utility overrides; never use it to paper over bad selectors
-Cascade Layers (@layer): Group styles into explicit tiers (e.g., @layer reset, tokens, base, components, overrides;) so third-party or base rules stay cleanly below component rules without specificity inflation.
 
-What Creates a Stacking Context:
-Root <html> element
-Positioned elements (position: relative/absolute/fixed/sticky) with a z-index other than auto
-Flex/Grid items with a z-index other than auto
-Compositor/effect triggers: opacity less than 1, transform (not none), filter, backdrop-filter, clip-path, isolation: isolate
-Senior Fix for Trapped Modals/Tooltips: Use isolation: isolate on component roots when you want predictable internal layering, and render top-level modals/drawers outside clipped or transformed cards.
+Viewport Meta Tag Is Mandatory: Every HTML page needs <meta name="viewport" content="width=device-width, initial-scale=1.0" />, otherwise mobile browsers zoom out to a fake desktop width.
 
-2. Classroom Hands-On Demo: Specificity Collision & Trapped z-index
+Mobile-First (min-width) Over Desktop-First (max-width): Base styles handle narrow viewports; breakpoints expand the layout upward (48rem / 768px, 64rem / 1024px).
+Content-Driven Breakpoints: Pick breakpoints where the layout actually breaks or wraps awkwardly—not every single phone model name.
 
-This day-24-cascade-stacking.html lab follows your day-xx + /css structure and lets students inspect both a specificity override and a trapped badge side by side.
+Fluid Sizing + Breakpoints Together: Pair clamp() for typography/spacing with Grid/Flexbox and overflow-x: clip (instead of hiding scrollbars blindly) so nothing clips off-screen.
+Touch Ergonomics: Keep primary buttons and links around 44px tall with comfortable gaps so thumbs don't mis-tap.
 
+2. Classroom Hands-On Demo: Responsive KayTech Academy Portal
+
+This day-25-responsive-media-queries.html lab follows your day-xx + /css layout and demonstrates:
+
+Mobile-first single-column stacking at 375px.
+@media (min-width: 48rem) tablet 2-column grid + inline nav.
+@media (min-width: 64rem) desktop 3-column track cards + clamp() heading scale.
+@media (hover: hover) so hover lifts only apply to pointer devices.
 
 3. Classroom Classwork & Commit
 
-Have students run two quick DevTools checks:
+Have students run two quick checks before pushing:
 
-Move #lesson-status from @layer overrides into @layer base and observe .status-pill.is-featured flipping back—proving layer order outranks ID specificity.
-Change .card-low-context from z-index: 1 to z-index: 3 (leaving .trapped-badge at 9999) and watch the badge jump cleanly over Card B.
+Open DevTools Device Toolbar at 375px and run document.documentElement.scrollWidth <= document.documentElement.clientWidth in Console to verify zero horizontal overflow.
+Swap .tracks-grid in the 48rem query from repeat(2, 1fr) to 1fr 2fr and discuss when asymmetric columns help or hurt readability.

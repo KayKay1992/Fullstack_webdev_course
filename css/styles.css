@@ -1,111 +1,183 @@
-@layer reset, base, components, overrides;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
-@layer reset {
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f3f5f8;
+  color: #0f172a;
+  overflow-x: clip;
+}
+
+.container {
+  width: min(100% - 2rem, 1040px);
+  margin-inline: auto;
+}
+
+/* Mobile-first header */
+.site-header {
+  background-color: #0b1f3a;
+  border-bottom: 3px solid #d97706;
+  padding-block: 0.9rem;
+}
+
+.header-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.brand {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  width: 100%;
+}
+
+.nav a {
+  color: #dbe4f0;
+  text-decoration: none;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav .cta {
+  margin-left: auto;
+  padding: 0 1rem;
+  border-radius: 8px;
+  background-color: #d97706;
+  color: #ffffff;
+}
+
+.page-main {
+  padding-block: 1.5rem 3rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Mobile-first hero */
+.hero {
+  background-color: #0b1f3a;
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: #d97706;
+}
+
+.hero h1 {
+  margin: 0.75rem 0 0.5rem;
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 56ch;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+/* Mobile-first 1-column tracks */
+.tracks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.track-card,
+.note-band {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 4px solid #0b1f3a;
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.track-card h2,
+.note-band h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  color: #0b1f3a;
+}
+
+.track-card p,
+.note-band p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.55;
+}
+
+/* Tablet breakpoint (768px+) */
+@media (min-width: 48rem) {
+  .header-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav {
+    width: auto;
+  }
+
+  .nav .cta {
+    margin-left: 0;
+  }
+
+  .hero {
+    padding: 2.25rem;
+  }
+
+  .tracks-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@layer base {
-  body {
-    margin: 0;
-    padding: 2rem 1rem;
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f3f5f8;
-    color: #0f172a;
-  }
-
-  .lab-shell {
-    max-width: 900px;
-    margin-inline: auto;
-    display: grid;
+/* Desktop breakpoint (1024px+) */
+@media (min-width: 64rem) {
+  .tracks-grid {
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
+}
 
-  .lab-header h1,
-  .panel h2,
-  .card h3,
-  .card p {
-    margin-top: 0;
-    color: #0b1f3a;
+/* Pointer-only hover polish */
+@media (hover: hover) {
+  .track-card {
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .track-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgb(11 31 58 / 0.1);
   }
 }
 
-@layer components {
-  .panel {
-    background-color: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 1.5rem;
-  }
-
-  /* Class selector inside @layer components */
-  .status-pill.is-featured {
-    display: inline-block;
-    margin: 0;
-    padding: 0.45rem 0.85rem;
-    border-radius: 999px;
-    font-weight: 700;
-    background-color: #0b1f3a;
-    color: #ffffff;
-  }
-
-  .stack-stage {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1rem;
-    padding: 1.5rem;
-    border-radius: 12px;
-    background-color: #e2e8f0;
-  }
-
-  .card {
-    position: relative;
-    background-color: #ffffff;
-    border: 1px solid #94a3b8;
-    border-radius: 12px;
-    padding: 1.5rem;
-  }
-
-  /* Creates stacking context #1 */
-  .card-low-context {
-    z-index: 1;
-    border-top: 4px solid #d97706;
-  }
-
-  /* Creates stacking context #2 */
-  .card-high-context {
-    z-index: 2;
-    margin-left: -36px;
-    margin-top: 28px;
-    border-top: 4px solid #0b1f3a;
-    box-shadow: 0 14px 28px rgb(11 31 58 / 0.16);
-  }
-
-  .trapped-badge {
-    position: absolute;
-    top: 14px;
-    right: -58px;
-    z-index: 9999;
-    padding: 0.35rem 0.7rem;
-    border-radius: 8px;
-    background-color: #d97706;
-    color: #ffffff;
-    font-size: 0.78rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-}
-
-/* Higher layer wins over unlayered/lower-layer specificity wars */
-@layer overrides {
-  #lesson-status {
-    background-color: #fef3c7;
-    color: #92400e;
-    border: 1px solid #d97706;
+@media (prefers-reduced-motion: reduce) {
+  .track-card {
+    transition: none;
   }
 }
