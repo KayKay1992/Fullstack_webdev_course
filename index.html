@@ -3,48 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | Advanced CSS Animations</title>
+    <title>KayTech Academy | CSS Transitions Lab</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <main class="course-stage">
-      <header class="stage-header">
-        <h1>Advanced CSS Animations</h1>
-        <p>Staggered entrances, 3D card flips, and accessible motion controls.</p>
-      </header>
+    <main class="lab-shell">
+      <article class="transition-card">
+        <span class="card-tag">Day 20 Lab</span>
+        <h1>CSS Transition Properties</h1>
+        <p>
+          Test hover lift, focus ring expansion, and delayed button feedback without writing
+          JavaScript.
+        </p>
 
-      <section class="cards-grid" aria-label="Interactive animation cards">
-        <!-- Card 1: 3D Flip Card -->
-        <div class="flip-scene stagger-item" style="--delay: 0ms;">
-          <article class="flip-card" tabindex="0">
-            <div class="flip-face flip-front">
-              <span class="badge">3D Transform</span>
-              <h2>Hover or Focus</h2>
-              <p>Uses <code>perspective</code> and <code>backface-visibility: hidden</code>.</p>
-            </div>
-            <div class="flip-face flip-back">
-              <h2>Git Checkpoint</h2>
-              <p>Verify <code>rotateY(180deg)</code> stays smooth at 60fps.</p>
-            </div>
-          </article>
-        </div>
+        <form class="quick-enroll" action="#" method="post">
+          <label class="input-label" for="student-email">Student Email</label>
+          <input
+            id="student-email"
+            class="email-input"
+            type="email"
+            placeholder="student@kaytech.edu.ng"
+            required
+          />
 
-        <!-- Card 2: Shimmer + Stagger -->
-        <article class="info-card stagger-item" style="--delay: 120ms;">
-          <span class="badge">Staggered Delay</span>
-          <h2>Choreographed Entry</h2>
-          <p>Enters 120ms after Card 1 using a custom <code>--delay</code> property.</p>
-          <div class="shimmer-bar" aria-hidden="true"></div>
-        </article>
-
-        <!-- Card 3: Stepped Motion -->
-        <article class="info-card stagger-item" style="--delay: 240ms;">
-          <span class="badge">steps() Timing</span>
-          <h2>Frame-Stepped Cue</h2>
-          <p>Demonstrates discrete ticks instead of continuous interpolation.</p>
-          <div class="step-indicator" aria-hidden="true"></div>
-        </article>
-      </section>
+          <div class="action-row">
+            <button class="btn-primary" type="submit">Join Cohort</button>
+            <a class="btn-secondary" href="#notes">Syllabus</a>
+          </div>
+        </form>
+      </article>
     </main>
   </body>
 </html>

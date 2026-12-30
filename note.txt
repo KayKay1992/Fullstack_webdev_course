@@ -1,32 +1,44 @@
-CSS Animations — Advanced (Lesson Note)
+CSS Transitions (Lesson Note)
 
-Now that students know @keyframes syntax, animation-fill-mode, and compositor-friendly transform/opacity rules from Day 18, advanced CSS animations focus on choreography, 3D spatial transforms, custom easing, and hardware-aware polish—without reaching for heavy animation libraries.
+Now that students have seen @keyframes timelines and 3D choreography in Day 19, CSS Transitions close the gap for interactive UI polish. Unlike @keyframes—which play multi-step timelines on their own—a transition interpolates an element between two states (such as default → :hover, :focus-visible, or a toggled class) whenever a property changes.
 
-How to Explain Advanced Animations to Students (The Analogy)
+How to Explain Transitions to Students (The Analogy)
 
-Tell your students: Basic keyframes are one actor doing a trick; advanced animations are stage direction.
+Tell your students: A transition is a dimmer switch; @keyframes is a programmed light show.
 
-Staggered delays give elements an entrance order so the UI feels intentional instead of all popping at once.
-Perspective & transform-style turn flat cards into flipping or tilting surfaces.
-Custom cubic curves & steps() separate mechanical UI ticks from smooth organic motion.
-1. Core Advanced Concepts
-Staggered Choreography (animation-delay): Offset siblings by 80ms–150ms (using nth-child/utility classes or CSS custom properties) so a card grid cascades smoothly.
-3D Context (perspective, transform-style: preserve-3d, backface-visibility: hidden): Lets a card flip cleanly between a front face and a back face without mirror-bleed.
-Timing Functions Beyond ease:
-cubic-bezier(0.22, 1, 0.36, 1) — snappy deceleration for UI entrances.
-steps(8, end) — discrete frame-by-frame ticks (great for cursors, counters, or sprite sheets).
-Multiple Animations (Comma-Separated): Run a one-shot entrance and a gentle ambient float/shimmer on the same element via comma-separated animation declarations.
-Compositor Hygiene & will-change: Only set will-change: transform right before an active interaction (like :hover), never blanket-applied across an entire page.
-2. Classroom Hands-On Demo: Staggered Course Cards + 3D Flip Preview
+Flipping :hover without a transition snaps the light on immediately.
+Adding a transition smoothly fades the brightness, border glow, or lift over a set duration—and automatically reverses when the user moves away.
 
-This day-19-advanced-animations.html lab matches the day-xx + /css repo layout and combines:
+1. The Four CSS Transition Properties
+transition-property — Names which properties interpolate (e.g., transform, background-color, box-shadow). Prefer explicit lists over all so accidental layout/color changes don't lag.
+transition-duration — How long the change takes (150ms, 0.25s, 400ms). Required; 0s is the default, so nothing animates without it.
+transition-timing-function — Pacing curve during the change (ease, ease-out, cubic-bezier(0.22, 1, 0.36, 1)).
+transition-delay — Wait time before interpolation starts (useful for staggered hover cues or preventing accidental flicker).
 
-Staggered card entrance using custom --delay timing.
-3D flip card (perspective + preserve-3d + backface-visibility: hidden) triggered on :hover / :focus-within.
-Reduced-motion fallback so accessibility stays intact.
+Shorthand Syntax
+/* property | duration | timing-function | delay */
+transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+
+/* Multiple transitions separated by commas */
+transition:
+  transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+  background-color 180ms ease,
+  box-shadow 220ms ease;
 
 
-3. Classroom Classwork (12-Minute Lab)
-Break the flip: Temporarily comment out backface-visibility: hidden on .flip-face and have students describe what happens when the card rotates 180deg.
-Tune the cascade: Change --delay on Card 3 from 240ms to 900ms, then compare how responsive the page feels.
-Flip vs. keyboard check: Press Tab to focus .flip-card and verify it flips without needing a mouse hover
+Senior Habits to Enforce
+Entry vs. exit asymmetry: Put a longer/snappier transition on the base rule so un-hovering exits cleanly, and optionally override transition-delay only inside :hover (e.g., a subtle underline or tooltip delay).
+Not every property transitions: Discrete values (display, grid-template-areas) still snap unless paired with modern discrete-animation rules, so stick to transform, opacity, color, background-color, border-color, and box-shadow.
+Respect reduced motion: Disable transitions inside @media (prefers-reduced-motion: reduce).
+
+2. Classroom Hands-On Demo: Interactive Course Card & Form Controls
+
+This day-20-transitions.html lab applies individual transition-* properties and comma-separated shorthands across a button, an input field, and a course card so students can see exact timing differences in DevTools.
+
+. Classroom Classwork & Commit
+
+Have students test three quick checks in DevTools:
+
+Change .transition-card's transition-duration to 1200ms and move the cursor in and out quickly to see interpolation mid-flight.
+Add a 150ms delay to .btn-primary on :hover and compare it against .btn-secondary.
+Confirm keyboard navigation by tabbing straight into #student-email to check the box-shadow focus ring.
