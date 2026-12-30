@@ -1,43 +1,49 @@
-CSS Positioning (Lesson Note)
+CSS Background Images (Lesson Note)
 
-Now that your students can build 2D page structures with CSS Grid and align single-axis rows/navbars with Flexbox, the next production skill is CSS Positioning. In full-stack engineering, you don't reach for position to build whole page grids—you use it to break elements out of normal flow, anchor badges onto cards, pin help widgets to the viewport, and layer modals or tooltips cleanly.
+Now that your students can position elements with static, relative, absolute, and fixed, the next visual styling skill is CSS Background Images. In production UIs, background-image handles decorative hero banners, subtle dot/grid textures, and layered dark gradients behind headings—while <img> stays reserved for real content photos and diagrams that need alt text.
 
-How to Explain Positioning to Students (The Analogy)
+How to Explain Background Images to Students (The Analogy)
 
-Tell your students: Normal flow is a queue at a bank; position is how you decide who steps out of line and where they stand.
+Tell your students: An <img> tag is a framed photo hanging on the wall; a CSS background-image is wallpaper pasted behind the furniture.
 
-Offset properties (top, right, bottom, left) and z-index (stacking order) only activate on positioned elements—not on default static flow.
+Text, buttons, and badges can sit right on top of it without extra wrapper hacks.
+Because it is decorative presentation rather than document content, it belongs in your external .css file.
 
-1. The CSS position Properties
-position: static (Default Normal Flow)
-Every HTML element starts here. It follows normal document flow from top to bottom and left to right.
-top, right, bottom, left, and z-index are ignored.
-Instructor rule: Keep headings, paragraphs, and standard form wrappers static unless you have a concrete layering reason to move them.
+1. Basic background-* Properties
+background-image — Loads one or more images via url("...") or CSS gradients (linear-gradient(), radial-gradient()). You can stack them—the first listed sits on top.
+background-size — Controls scaling: cover fills the box without distortion (may crop edges), contain fits the whole image inside (may leave gaps), or explicit lengths (100% auto, 32px 32px).
+background-repeat — Controls tiling: no-repeat (heroes/logos), repeat (default), repeat-x, or repeat-y.
+background-position — Anchors the focal point: center, top right, 50% 20%, or pixel offsets.
+background-attachment — Controls scroll locking: scroll (default, moves with the box) or fixed (locks to the viewport for parallax-style banners; use sparingly on mobile).
+background-color — Fallback paint shown while the image loads, where it is transparent, or if the path fails.
+background (shorthand) — Combines color, image, position, size, repeat, and attachment in one rule—keep background-size paired with a slash after position (e.g., center / cover).
 
-position: relative (Offset From Own Slot, Slot Kept)
-The element stays in normal flow—its original space is still reserved, so neighboring elements do not shift.
-Offsets (top, left, etc.) nudge the element visually away from where it would have sat.
-Senior full-stack superpower: Putting position: relative on a card or wrapper creates a positioning context (containing block) for any position: absolute child inside it.
+2. Classroom Hands-On Demo: Hero Banner + Subtle Pattern Card
 
-position: absolute (Removed From Flow, Anchored to Nearest Positioned Ancestor)
-The element is pulled out of normal flow—siblings collapse as if it isn't there.
-It anchors to the nearest ancestor with position other than static (most often relative). If none exists, it falls back to the initial containing block / viewport root.
-Classic use cases: Corner "New" or "Featured" badges on course cards, close (×) buttons on modals, dropdown menus, and floating icon tags.
+This day-17-backgrounds.html lab shows two real-world patterns: a gradient-over-photo hero banner (so white text stays readable) and a tiled CSS background pattern on a secondary card.
 
-position: fixed (Pinned to the Viewport)
-Removed from normal flow and anchored strictly to the browser viewport (unless a transformed/contained ancestor interferes).
-Stays locked in place while the user scrolls.
-Classic use cases: Persistent top app bars, bottom cookie banners, floating support/chat buttons.
-Watch-out: Always add enough padding-top or padding-bottom on body (or layout wrappers) so fixed bars never cover your first heading or footer.
+3. Classroom Classwork & Commit
 
-(Brief aside for complete students: position: sticky hybridizes relative and fixed—it scrolls normally until a threshold like top: 16px, then sticks within its parent container.)
+Have students verify relative path resolution—because the stylesheet lives in css/backgrounds-demo.css, url("../assets/campus-hero.jpg") steps up one folder to the project root before entering assets/.
 
-2. Classroom Hands-On Demo: All Four Position Modes in One Page
+CSS Colors (Lesson Note)
 
-This day-16-positioning.html lab puts static, relative, absolute, and fixed side by side inside a scrollable page so students can watch flow reservation, clipping/anchoring, and viewport pinning in real time.
+Building on the day-17-backgrounds.html hero-and-pattern lab, CSS Colors control foreground text, borders, outlines, backgrounds, and gradient overlays. In production CSS, picking the right color syntax is about two things: contrast for readability and alpha transparency for layering UI elements cleanly.
 
-3. Classroom Classwork (10-Minute Drill)
-Remove position: relative from .relative-anchor in DevTools and record where .abs-badge jumps.
-Add top: 40px; left: 24px; to .static-panel and confirm to the class that static ignores offsets.
-Add a tiny relative nudge (top: 6px;) to one text span inside a paragraph and verify whether the neighboring line moves.
-Delete padding-top: 84px on body to see why fixed headers require layout clearance.
+How to Explain Color Formats to Students (The Analogy)
+
+Tell your students: Every CSS color format describes the same light recipe—just written in a different notation.
+
+Named colors are shorthand nicknames (white, navy).
+Hex is compact base-16 RGB (#0b1f3a).
+rgb() / rgba() (and modern slash syntax like rgb(11 31 58 / 0.85)) let you dial in exact red, green, and blue channels plus opacity.
+hsl() / hsla() (or hsl(hue sat% light% / alpha)) are the friendliest for teaching palettes because you can brighten or darken a brand color without changing its hue.
+1. Core CSS Color Formats & Properties
+Named colors: Human-readable keywords (rebeccapurple, transparent, currentColor). Great for quick prototyping; currentColor is especially useful for borders and SVG icons that should match text color.
+Hexadecimal (#RRGGBB / #RRGGBBAA): Six (or eight) hex digits representing red, green, and blue (#0b1f3a = midnight navy, #d97706 = amber gold).
+rgb() & Modern Alpha: Explicit red/green/blue channels from 0 to 255. Modern CSS supports rgb(11 31 58 / 0.92) as well as legacy rgba(11, 31, 58, 0.92).
+hsl() & Modern Alpha: Hue (0–360deg), saturation (0–100%), lightness (0–100%), plus optional / alpha. Ideal for hover states and tinted surfaces.
+Where color applies: color (text & currentColor), background-color, border-color, outline-color, and gradient stops inside background-image.
+2. Applying CSS Colors to the Day 17 Hero & Pattern Example
+
+Keep the day-17-backgrounds.html markup intact, and update css/backgrounds-demo.css to showcase Hex, RGB/alpha, HSL/alpha, and currentColor side by side.

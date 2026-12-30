@@ -3,63 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | CSS Positioning Lab</title>
+    <title>KayTech Academy | CSS Background Images Lab</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <!-- FIXED: Pinned to the viewport while scrolling -->
-    <header class="fixed-topbar">
-      <span class="brand">KayTech Academy &mdash; Position Lab</span>
-      <span class="tag">position: fixed</span>
-    </header>
-
     <main class="page-shell">
-      <!-- STATIC: Normal document flow -->
-      <section class="panel static-panel">
-        <span class="pill">position: static</span>
-        <h1>CSS Positioning Walkthrough</h1>
-        <p>
-          This header card sits in normal flow. Scroll down to see the fixed bar stay locked,
-          the relative card create an anchor frame, and the absolute badge sit on its corner.
-        </p>
+      <section class="hero-banner" aria-label="Course hero">
+        <span class="hero-tag">Day 17 Lab</span>
+        <h1>CSS Background Images</h1>
+        <p>Layer a dark scrim over an image so high-contrast typography stays legible.</p>
+        <a class="hero-btn" href="#lab-notes">Inspect Rules</a>
       </section>
 
-      <!-- RELATIVE (parent anchor) + ABSOLUTE (corner badge) -->
-      <section class="cards-grid">
-        <article class="course-card relative-anchor">
-          <span class="abs-badge">position: absolute</span>
-          <h2>Full-Stack MERN</h2>
-          <p>
-            This card uses <code>position: relative</code> so the badge anchors to this card's
-            top-right corner instead of the whole screen.
-          </p>
-        </article>
-
-        <article class="course-card">
-          <h2>Subsea Engineering Lab</h2>
-          <p>
-            Standard card in flow. Notice how the neighboring card's <code>absolute</code> badge
-            does not push this card down.
-          </p>
-        </article>
-      </section>
-
-      <!-- Extra scroll height so students can test fixed behavior -->
-      <section class="panel scroll-notes">
-        <h2>Scroll Verification Notes</h2>
+      <section id="lab-notes" class="pattern-card">
+        <h2>Tiled Texture &amp; Fallback</h2>
         <p>
-          Open DevTools and toggle <code>top</code> / <code>right</code> on <code>.abs-badge</code>.
-          Then test removing <code>position: relative</code> from <code>.relative-anchor</code> to
-          watch the badge escape to the outer page boundary.
-        </p>
-        <p class="spacer-copy">
-          Keep scrolling: notice how <code>.fixed-topbar</code> remains visible at the top edge
-          while <code>.help-fab</code> stays anchored at the bottom-right corner.
+          Swap <code>assets/campus-hero.jpg</code> for any local photo in your repo, and test
+          <code>contain</code> vs. <code>cover</code> in DevTools.
         </p>
       </section>
     </main>
-
-    <!-- FIXED: Floating action button pinned to viewport -->
-    <button class="help-fab" type="button">Mentor Help (fixed)</button>
   </body>
 </html>
