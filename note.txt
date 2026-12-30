@@ -1,49 +1,32 @@
-CSS Keyframes Animation (Lesson Note)
+CSS Animations — Advanced (Lesson Note)
 
-Now that your students can style surfaces with CSS colors, background images, and positioning, the next polish layer is CSS Keyframes Animation. While transition only interpolates between a start state and an end state when something triggers it (like :hover), @keyframes lets you choreograph multi-step timelines, loop ambient indicators, and run entrance motion automatically without writing JavaScript.
+Now that students know @keyframes syntax, animation-fill-mode, and compositor-friendly transform/opacity rules from Day 18, advanced CSS animations focus on choreography, 3D spatial transforms, custom easing, and hardware-aware polish—without reaching for heavy animation libraries.
 
-How to Explain @keyframes to Students (The Analogy)
+How to Explain Advanced Animations to Students (The Analogy)
 
-Tell your students: Keyframes are a flipbook storyboard.
+Tell your students: Basic keyframes are one actor doing a trick; advanced animations are stage direction.
 
-You don't draw every single frame between 0% and 100%.
-You draw the key poses—starting stance (0% or from), mid-action beat (50%), and final landing (100% or to)—and the browser fills in the in-between frames smoothly.
+Staggered delays give elements an entrance order so the UI feels intentional instead of all popping at once.
+Perspective & transform-style turn flat cards into flipping or tilting surfaces.
+Custom cubic curves & steps() separate mechanical UI ticks from smooth organic motion.
+1. Core Advanced Concepts
+Staggered Choreography (animation-delay): Offset siblings by 80ms–150ms (using nth-child/utility classes or CSS custom properties) so a card grid cascades smoothly.
+3D Context (perspective, transform-style: preserve-3d, backface-visibility: hidden): Lets a card flip cleanly between a front face and a back face without mirror-bleed.
+Timing Functions Beyond ease:
+cubic-bezier(0.22, 1, 0.36, 1) — snappy deceleration for UI entrances.
+steps(8, end) — discrete frame-by-frame ticks (great for cursors, counters, or sprite sheets).
+Multiple Animations (Comma-Separated): Run a one-shot entrance and a gentle ambient float/shimmer on the same element via comma-separated animation declarations.
+Compositor Hygiene & will-change: Only set will-change: transform right before an active interaction (like :hover), never blanket-applied across an entire page.
+2. Classroom Hands-On Demo: Staggered Course Cards + 3D Flip Preview
 
-1. @keyframes Syntax
+This day-19-advanced-animations.html lab matches the day-xx + /css repo layout and combines:
 
-@keyframes animation-name {
-  from {
-    /* Optional starting properties (same as 0%) */
-  }
-
-  50% {
-    /* Midpoint state */
-  }
-
-  to {
-    /* Optional ending properties (same as 100%) */
-  }
-}
+Staggered card entrance using custom --delay timing.
+3D flip card (perspective + preserve-3d + backface-visibility: hidden) triggered on :hover / :focus-within.
+Reduced-motion fallback so accessibility stays intact.
 
 
-Connecting Keyframes to an Element (animation-*)
-animation-name — Links the element to the @keyframes rule.
-animation-duration — How long one cycle takes (e.g., 1.2s, 600ms). Required for the animation to play.
-animation-timing-function — Pacing curve between keyframes (ease, ease-in-out, linear, cubic-bezier(...)).
-animation-delay — Pause before the first cycle starts.
-animation-iteration-count — Number of repeats (1, 3, or infinite).
-animation-direction — normal, reverse, alternate (ping-pong back and forth), or alternate-reverse.
-animation-fill-mode — What styles stick before/after playback (forwards holds the final keyframe, both applies from during delay and to after finish).
-animation-play-state — running or paused (handy on :hover or :focus-visible).
-
-Senior Performance Rule
-
-Stick to compositor-friendly properties—transform and opacity—whenever possible. Animating width, top, left, or margin forces layout recalculation and causes stutter on lower-powered devices.
-
-2. Classroom Hands-On Demo: Live Cohort Status Pulse & Card Entrance
-
-This day-18-keyframes.html lab pairs a one-shot card entrance (forwards) with a looping live-status indicator (infinite alternate) and respects prefers-reduced-motion so students build accessible motion from day one.
-
-3. Classroom Check & Commit
-
-Have students open DevTools → Animations (or slow playback to 25% / 10%), pause the page, and notice how animation-fill-mode: forwards keeps .progress-fill settled instead of snapping back to 0.
+3. Classroom Classwork (12-Minute Lab)
+Break the flip: Temporarily comment out backface-visibility: hidden on .flip-face and have students describe what happens when the card rotates 180deg.
+Tune the cascade: Change --delay on Card 3 from 240ms to 900ms, then compare how responsive the page feels.
+Flip vs. keyboard check: Press Tab to focus .flip-card and verify it flips without needing a mouse hover

@@ -3,27 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KayTech Academy | CSS Keyframes Lab</title>
+    <title>KayTech Academy | Advanced CSS Animations</title>
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <main class="stage">
-      <article class="lab-card">
-        <div class="status-row">
-          <span class="live-dot" aria-hidden="true"></span>
-          <span class="status-label">Lab Session Live</span>
+    <main class="course-stage">
+      <header class="stage-header">
+        <h1>Advanced CSS Animations</h1>
+        <p>Staggered entrances, 3D card flips, and accessible motion controls.</p>
+      </header>
+
+      <section class="cards-grid" aria-label="Interactive animation cards">
+        <!-- Card 1: 3D Flip Card -->
+        <div class="flip-scene stagger-item" style="--delay: 0ms;">
+          <article class="flip-card" tabindex="0">
+            <div class="flip-face flip-front">
+              <span class="badge">3D Transform</span>
+              <h2>Hover or Focus</h2>
+              <p>Uses <code>perspective</code> and <code>backface-visibility: hidden</code>.</p>
+            </div>
+            <div class="flip-face flip-back">
+              <h2>Git Checkpoint</h2>
+              <p>Verify <code>rotateY(180deg)</code> stays smooth at 60fps.</p>
+            </div>
+          </article>
         </div>
 
-        <h1>CSS Keyframes Animation</h1>
-        <p>
-          Hover over the card to pause the beacon pulse, or inspect <code>@keyframes</code> in
-          DevTools Animations to scrub the timeline.
-        </p>
+        <!-- Card 2: Shimmer + Stagger -->
+        <article class="info-card stagger-item" style="--delay: 120ms;">
+          <span class="badge">Staggered Delay</span>
+          <h2>Choreographed Entry</h2>
+          <p>Enters 120ms after Card 1 using a custom <code>--delay</code> property.</p>
+          <div class="shimmer-bar" aria-hidden="true"></div>
+        </article>
 
-        <div class="progress-track" aria-label="Module completion">
-          <div class="progress-fill"></div>
-        </div>
-      </article>
+        <!-- Card 3: Stepped Motion -->
+        <article class="info-card stagger-item" style="--delay: 240ms;">
+          <span class="badge">steps() Timing</span>
+          <h2>Frame-Stepped Cue</h2>
+          <p>Demonstrates discrete ticks instead of continuous interpolation.</p>
+          <div class="step-indicator" aria-hidden="true"></div>
+        </article>
+      </section>
     </main>
   </body>
 </html>
